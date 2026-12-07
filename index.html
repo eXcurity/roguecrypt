@@ -1467,6 +1467,12 @@ html[data-reading=simple] .protoTable th:nth-child(3),html[data-reading=simple] 
  html[lang=pt-PT] header .headerControls #readingSwitch{grid-column:1/-1}
 }
 
+
+/* Keep the hosting server boundary above the flow labels in both AI modes. */
+#aiLab .aArchitecture .aHost{z-index:auto;border-color:transparent;--rc-server-border:#58717d}
+html[data-theme=paper] #aiLab .aArchitecture .aHost{border-color:transparent;--rc-server-border:#8a9f94}
+#aiLab .aArchitecture .aHost::after{content:"";position:absolute;inset:-1px;border:1px dashed var(--rc-server-border);z-index:3;pointer-events:none}
+
 </style><!--
 Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
 
