@@ -493,15 +493,16 @@
 <li><a href="https://proton.me/support/lumo-privacy">Proton: Lumo privacy</a></li>
 </ul></details>
 <details id="app-ai-brave-leo"><summary>Brave Leo — Tratamento pelo fornecedor · Conservação limitada</summary><dl>
-<dt>Quem pode ler o conteúdo?</dt><dd>A Brave trata os pedidos e o contexto da conversa nos seus servidores. O intermediário anonimiza os pedidos, separando-os do teu endereço IP. O conteúdo de páginas, separadores ou pesquisas também pode ser enviado quando usas essas funções. Não está demonstrado que a cifragem impeça a Brave de ler os pedidos.</dd>
+<dt>Quem pode ler o conteúdo?</dt><dd>Seleciona o GLM 5.3 Flash para cifragem ponta a ponta dos pedidos e respostas através de Oblivious HTTP e de um enclave atestado da NEAR AI. Os restantes modelos usam tratamento pelo fornecedor. O servidor intermediário da Brave verifica o enclave em nome do navegador e vê o teu IP, mas não os pedidos cifrados. As pesquisas geradas no enclave podem ser enviadas para a Brave Search.</dd>
 <dt>Armazenamento e conservação</dt><dd>A Brave afirma que não usa as conversas para treino nem as conserva nos seus servidores; pedidos extensos podem ficar em cache durante minutos. O histórico fica no dispositivo e pode ser sincronizado opcionalmente. Os comentários enviados incluem a conversa completa e são conservados durante um ano.</dd>
 <dt>Sem treino</dt><dd>A Brave afirma não usar conversas normais para treino.</dd>
 <dt>Conservação do conteúdo</dt><dd>Pedidos extensos podem ficar em cache durante minutos.</dd>
 <dt>Comentários</dt><dd>A conversa completa é conservada durante um ano.</dd>
-<dt>Acesso humano</dt><dd>A política da Brave não descreve revisão humana regular das conversas. Os comentários enviados incluem a conversa completa e são conservados durante um ano. O tratamento no servidor continua a exigir confiança na Brave.</dd>
+<dt>Acesso humano</dt><dd>O GLM 5.3 Flash foi concebido para impedir que os operadores da Brave e da NEAR AI leiam as conversas; continua a ser necessário confiar na verificação das chaves pela Brave, no cliente, no hardware e no código aprovado. Não é descrita revisão humana regular das outras conversas. Os comentários incluem a conversa completa e são conservados durante um ano.</dd>
 </dl><h3>Fontes</h3><ul>
 <li><a href="https://brave.com/privacy/browser/#brave-leo">Brave Leo: privacy policy</a></li>
 <li><a href="https://support.brave.app/hc/en-us/articles/20958609786637-How-do-I-use-Brave-Leo">Brave Leo: how it works</a></li>
+<li><a href="https://brave.com/blog/browser-ai-e2ee/">Brave: E2EE and attestation</a></li>
 </ul></details>
 <details id="app-ai-duck-ai"><summary>Duck.ai — Tratamento pelo fornecedor · Conservação limitada</summary><dl>
 <dt>Quem pode ler o conteúdo?</dt><dd>O DuckDuckGo remove o teu endereço IP antes de encaminhar os pedidos. Os modelos da Tinfoil usam enclaves seguros. Os restantes fornecedores processam os pedidos nos seus servidores.</dd>

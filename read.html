@@ -493,15 +493,16 @@
 <li><a href="https://proton.me/support/lumo-privacy">Proton: Lumo privacy</a></li>
 </ul></details>
 <details id="app-ai-brave-leo"><summary>Brave Leo — Provider processing · Limited retention</summary><dl>
-<dt>Who can read the content?</dt><dd>Brave processes prompts and conversation context on its servers. Its anonymising proxy separates requests from your IP address. Page content, tabs or search queries may also be sent when you use those features. Cryptographic exclusion of Brave from readable prompts is not established.</dd>
+<dt>Who can read the content?</dt><dd>Select GLM 5.3 Flash for end-to-end encrypted prompts and replies using Oblivious HTTP and an attested NEAR AI enclave. Other models use provider processing. The Brave gateway verifies the enclave on the browser's behalf and sees your IP, but not encrypted prompts. Search queries generated inside the enclave can be sent to Brave Search.</dd>
 <dt>Storage and retention</dt><dd>Brave says chats are not used for training or retained on its servers; large prompts may be cached for minutes. History stays on your device and can optionally be synced. Feedback sends the full conversation and is kept for one year.</dd>
 <dt>No training</dt><dd>Brave says ordinary chats are not used for training.</dd>
 <dt>Content retention</dt><dd>Large prompts may be cached for minutes.</dd>
 <dt>Feedback</dt><dd>Full conversation retained for one year.</dd>
-<dt>Human access</dt><dd>Brave's policy does not describe routine human review of chats. Submitted feedback includes the full conversation and is retained for one year. Server-side processing still requires trust in Brave.</dd>
+<dt>Human access</dt><dd>GLM 5.3 Flash is designed to keep chats unreadable to Brave and NEAR AI operators; trust in Brave's key verification, the client, hardware and approved code remains. Routine human review of other chats is not described. Feedback includes the full conversation and is retained for one year.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://brave.com/privacy/browser/#brave-leo">Brave Leo: privacy policy</a></li>
 <li><a href="https://support.brave.app/hc/en-us/articles/20958609786637-How-do-I-use-Brave-Leo">Brave Leo: how it works</a></li>
+<li><a href="https://brave.com/blog/browser-ai-e2ee/">Brave: E2EE and attestation</a></li>
 </ul></details>
 <details id="app-ai-duck-ai"><summary>Duck.ai — Provider processing · Limited retention</summary><dl>
 <dt>Who can read the content?</dt><dd>DuckDuckGo removes your IP before forwarding prompts. Tinfoil models use secure enclaves. Other providers process prompts on their servers.</dd>
