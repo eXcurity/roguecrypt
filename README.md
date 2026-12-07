@@ -2,39 +2,25 @@
   <a href="https://roguecrypt.vercel.app"><img src="assets/readme-banner.svg" alt="roguecrypt — Who holds the keys? Digital privacy for everyday life." width="900"></a>
 </p>
 
-<p align="center">
-  <strong><a href="https://roguecrypt.vercel.app">Explore roguecrypt ↗</a></strong><br>
-  <a href="https://roguecrypt.vercel.app/read.html">English · text only</a> &nbsp;·&nbsp; <a href="https://roguecrypt.vercel.app/read-pt.html">Português · versão de texto</a>
-</p>
+**[Visit roguecrypt](https://roguecrypt.vercel.app)** · Text-only: [English](https://roguecrypt.vercel.app/read.html) / [Português](https://roguecrypt.vercel.app/read-pt.html)
 
-## Why roguecrypt?
+Most people aren't going to change messaging apps just to have a conversation with their family. There are already plenty of websites telling you which apps to install. I wanted somewhere you could look up the ones you actually use and find out how private they are.
 
-Your family might use WhatsApp, your friends might be on Discord, and your photos might live in the cloud. There's nothing strange about that. But what can those services actually see?
+That's why I started roguecrypt. It's about digital privacy and encryption in everyday life.
 
-roguecrypt is an independent website about digital privacy and encryption. **The point is to raise awareness, not tell people which apps to use.** Not everyone faces the same risks or wants to sacrifice convenience.
+### What's on the site?
 
-## What you'll find
+- **Messages and calls:** WhatsApp, Signal, Telegram, Discord and others.
+- **AI:** ChatGPT, Claude, Gemini, Brave Leo and more. Who can see what you send? How long is it kept?
+- **Email and cloud storage:** who holds the encryption keys?
+- Interactive diagrams and explanations in everyday language, with technical details if you're curious.
 
-| | |
-| :--- | :--- |
-| **🔐 Messages & calls**<br>Who can read your conversations? | **🤖 AI & agents**<br>Who can see your prompts, files and tasks? |
-| **✉️ Email & cloud storage**<br>Who holds the keys to your data? | **🧩 Encryption explained**<br>Interactive diagrams, everyday language and technical details. |
-| **📊 Side-by-side comparisons**<br>Encryption, metadata, retention and evidence. | **📚 Sources & history**<br>Read the evidence behind the claims. |
+Messaging apps get separate S–F grades for message encryption and metadata. S means unusually strong documented protection; F means weak or outdated protection. Call and backup protection are shown separately. You can check the full grading criteria and sources on the site.
 
-Simple and Detailed modes · English and European Portuguese · JavaScript-free reading editions
+### Found something wrong?
 
-## A note on the grades
+The site is still in beta and privacy policies change all the time. [Open an issue](https://github.com/eXcurity/roguecrypt/issues) or [tell me on X](https://x.com/rogueletter). A link to the relevant policy or technical documentation would be especially useful.
 
-The grades describe particular forms of protection, not whether an app is good or bad. Comparisons use documented default settings, and the site links to its sources. A grade isn't a recommendation, a full security assessment or a guarantee of privacy.
+### Run it locally
 
-It's still a **public beta**. If a claim is outdated or wrong, the evidence matters more than the grade.
-
-## Run it yourself
-
-Open `index.html` in a modern browser. No framework or build step.
-
-For deployment, import the repository into Vercel as a static website and serve the root directory.
-
----
-
-<p align="center"><strong>Privacy awareness, not prescriptions.</strong></p>
+Open `index.html` in your browser. There's no framework, no dependencies to install and no build step. For Vercel, import this repository as a static site and serve the root directory.
