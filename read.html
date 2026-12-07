@@ -11,7 +11,7 @@
 <section id="learn"><div>
     <div><div><h2>What is encryption?</h2><p>Encryption turns readable information into something only the right key can unlock. The real question is: who has that key?</p></div></div><p><strong>Privacy isn't about having something to hide.</strong> <span>It's about choosing who gets to see your information.</span></p><section><div><article><div><h3>In transit</h3><p>Keeps your data safe on the way to a service. The service itself can still read it.</p><small>Example: HTTPS on websites.</small></div></article><article><div><h3>At rest</h3><p>Locks up saved data. Whoever has the key can open it.</p><small>Example: ordinary Google Drive storage, where Google manages the keys.</small></div></article><article><div><h3>End-to-end (E2EE)</h3><p>Only authorised devices hold the keys to decrypt the content: your own devices, and in a conversation, those of the participants.</p><small>Example: Signal messages.</small></div></article></div><div><p><b>Keys and identity:</b> A public key can be shared; your private key stays secret. Compare safety numbers or QR codes with your contact to help spot someone swapping keys in the middle.</p></div></section>
     
-<section><div><h3>Explore more</h3></div><div><section><h3>What E2EE doesn't hide</h3>
+<section><div><section><h3>What E2EE doesn't hide</h3>
         <ul><li><b>Metadata</b>: who you talk to, when, how often, from which IP. That's what the Metadata tab grades.</li>
         <li><b>Your device</b>: malware, spyware or someone holding your unlocked phone sees everything.</li>
         <li><b>Backups</b>: standard iCloud Backup encrypts data using keys Apple holds. With Advanced Data Protection, only trusted devices hold the backup keys. <a href="https://support.apple.com/en-us/102651">Apple backup security</a></li>
@@ -29,11 +29,11 @@
 <tr><td><strong>Threema</strong></td><td><strong>Ibex</strong><span>Changes encryption keys; forward secrecy is unavailable with the cited multi-device configuration.</span></td><td><span>Forward secrecy</span><span>Off with multiple devices</span></td><td><span>Post-quantum protection</span><span>No</span></td></tr>
 <tr><td><strong>SimpleX</strong></td><td><strong>SMP + post-quantum double ratchet</strong><span>Changes message keys and includes quantum-resistant key exchange.</span></td><td><span>Forward secrecy</span><span>Yes</span></td><td><span>Post-quantum protection</span><span>Yes</span></td></tr>
 <tr><td><strong>Session</strong></td><td><strong>Session protocol</strong><span>Uses onion routing to help conceal communication paths, but its released protocol lacks forward secrecy.</span></td><td><span>Forward secrecy</span><span>No</span></td><td><span>Post-quantum protection</span><span>No</span></td></tr>
-<tr><td><strong>LINE</strong></td><td><strong>Letter Sealing v2</strong><span>LINE's own encryption system; its protection of older messages is limited.</span></td><td><span>Forward secrecy</span><span>Partial</span></td><td><span>Post-quantum protection</span><span>No</span></td></tr>
+<tr><td><strong>LINE</strong></td><td><strong>Letter Sealing v2</strong><span>LINE's own encryption system; protection of older messages against key compromise is not established.</span></td><td><span>Forward secrecy</span><span>Not established</span></td><td><span>Post-quantum protection</span><span>No</span></td></tr>
 <tr><td><strong>IRC / XMPP</strong></td><td><strong>OTR / OMEMO</strong><span>Add-on encryption protocols, rather than something all IRC or XMPP conversations use automatically.</span></td><td><span>Forward secrecy</span><span>Yes</span></td><td><span>Post-quantum protection</span><span>No</span></td></tr>
 <tr><td><strong>Email</strong></td><td><strong>PGP</strong><span>Encrypts email content using keys. Older messages are not protected by forward secrecy.</span></td><td><span>Forward secrecy</span><span>No</span></td><td><span>Post-quantum protection</span><span>New versions</span></td></tr></tbody></table></section><section><h3>Groups are the hard part</h3>
         <p>1:1 chats ratchet keys between two devices. Groups need every member's devices to agree on keys. <b>Sender keys</b> (WhatsApp, Signal groups, Megolm) are fast but heal slowly after a compromise. <b>MLS</b> uses a key tree so a 10,000-person group can rotate keys efficiently, with forward secrecy and post-compromise security for everyone.</p>
-        <p>That's why some apps encrypt 1:1 chats but not groups (Telegram never encrypts groups; Messenger's are opt-in).</p></section><section><h3>Metadata protection tricks</h3>
+        <p>That's why some apps encrypt 1:1 chats but not groups (Telegram group texts are not E2EE; group calls are. Check protection in each Messenger group).</p></section><section><h3>Metadata protection tricks</h3>
         <ul><li><b>Sealed sender</b> (Signal): the server delivers a message without learning who sent it.</li>
         <li><b>No user IDs</b> (SimpleX): each contact gets separate one-way queues, so there's no account to link conversations to.</li>
         <li><b>Onion routing</b> (Session, Briar via Tor): requests bounce through several nodes, none of which sees both ends.</li>
@@ -42,15 +42,15 @@
     
   </div>
   <p>The message simulator is available in the interactive edition. Without end-to-end encryption, a server may decrypt your message. With end-to-end encryption, only the intended endpoints hold the keys; metadata can still be visible.</p></section>
-<section id="threat"><section><div><div><h2>Threat level</h2></div></div><section><div><h3>How much protection do you need?</h3><p>Not everyone needs the same level of privacy. Think about what you're protecting, who might want it and what would happen if they got it.</p></div><div></div><div><section><h4>Low targeted risk</h4><div><div><small>Typical situation</small><p>You chat with friends, ask AI everyday questions and store normal files. Nobody in particular is known to be targeting you.</p></div><div><small>Worth the effort</small><p>Start with apps that protect you by default. Secure your devices and accounts, and turn on encrypted backups where you can.</p></div><div><small>Convenience trade-off</small><p>If WhatsApp works for your circle, switching everyone may not be worth the hassle. It still collects metadata; enable end-to-end encrypted backups if you use cloud backups.</p></div></div><div><h5>Example apps and services</h5><div><div><small>Messages</small><p>WhatsApp or iMessage for everyday chats (iMessage is E2EE between Apple devices).</p></div><div><small>AI</small><p>ChatGPT or Claude for non-sensitive prompts.</p></div><div><small>Cloud</small><p>Google Drive or OneDrive for ordinary files.</p></div></div></div></section><section><h4>Higher consequences</h4><div><div><small>Typical situation</small><p>Think medical records, bank details, lawyers talking to clients, healthcare staff handling patient information or businesses sharing confidential documents.</p></div><div><small>Worth the effort</small><p>For anything sensitive, use E2EE and check that your backups are protected too. Don't hand confidential details to a service that can read them unless there's a good reason.</p></div><div><small>Convenience trade-off</small><p>You might need a different app, fewer connected services or a recovery key. Save the extra effort for the things that really need it.</p></div></div><div><h5>Example apps and services</h5><div><div><small>Messages</small><p>Signal, or WhatsApp with encrypted backups.</p></div><div><small>AI</small><p>Confer for private cloud inference; offline AI for more sensitive prompts.</p></div><div><small>Cloud</small><p>Proton Drive or iCloud Drive with Advanced Data Protection where available.</p></div></div></div></section><section><h4>Credible targeted risk</h4><div><div><small>Typical situation</small><p>A journalist protecting a source, an activist facing surveillance or someone dealing with stalking or harassment could have a real reason to take extra precautions.</p></div><div><small>Worth the effort</small><p>Look beyond the chat itself: who could get into your phone or accounts, or see who you're talking to? Get advice specific to your situation.</p></div><div><small>Convenience trade-off</small><p>More protection can mean more effort, fewer features or harder account recovery. No single app can make you safe from everything.</p></div></div><div><h5>Example apps and services</h5><div><div><small>Messages</small><p>Signal or SimpleX, depending on identity and metadata risks.</p></div><div><small>AI</small><p>Offline local AI (Ollama or LM Studio), when the device itself is safe.</p></div><div><small>Cloud</small><p>Offline encrypted files; Proton Drive if cloud storage is appropriate to the threat.</p></div></div></div></section></div><p>Your job alone doesn't determine your risk. Start with protections that cost you little, and add more when the consequences warrant it. <a href="https://ssd.eff.org/module/your-security-plan/">Security planning (EFF)</a>.</p></section></section>
+<section id="threat"><section><div><div><h2>Threat level</h2></div></div><section><div><h3>How much protection do you need?</h3><p>Not everyone needs the same level of privacy. Think about what you're protecting, who might want it and what would happen if they got it.</p></div><div></div><div><section><h4>Low targeted risk</h4><div><div><small>Typical situation</small><p>You chat with friends, ask AI everyday questions and store normal files. Nobody in particular is known to be targeting you.</p></div><div><small>Worth the effort</small><p>Start with apps that protect you by default. Secure your devices and accounts, and turn on encrypted backups where you can.</p></div><div><small>Convenience trade-off</small><p>If WhatsApp works for your circle, switching everyone may not be worth the hassle. It still collects metadata; enable end-to-end encrypted backups if you use cloud backups.</p></div></div><div><h5>Example apps and services</h5><div><div><small>Messages</small><p>WhatsApp or iMessage for everyday chats (iMessage is E2EE between Apple devices).</p></div><div><small>AI</small><p>ChatGPT or Claude for non-sensitive prompts.</p></div><div><small>Cloud</small><p>Google Drive or OneDrive for ordinary files.</p></div></div></div></section><section><h4>Higher consequences</h4><div><div><small>Typical situation</small><p>Think medical records, bank details, lawyers talking to clients, healthcare staff handling patient information or businesses sharing confidential documents.</p></div><div><small>Worth the effort</small><p>For anything sensitive, use E2EE and check that your backups are protected too. Don't hand confidential details to a service that can read them unless there's a good reason.</p></div><div><small>Convenience trade-off</small><p>You might need a different app, fewer connected services or a recovery key. Save the extra effort for the things that really need it.</p></div></div><div><h5>Example apps and services</h5><div><div><small>Messages</small><p>Signal, or WhatsApp with encrypted backups.</p></div><div><small>AI</small><p>Use offline AI for sensitive or regulated material. Consider attested cloud AI only if the service and your professional obligations permit that processing.</p></div><div><small>Cloud</small><p>Proton Drive or iCloud Drive with Advanced Data Protection where available.</p></div></div></div></section><section><h4>Credible targeted risk</h4><div><div><small>Typical situation</small><p>A journalist protecting a source, an activist facing surveillance or someone dealing with stalking or harassment could have a real reason to take extra precautions.</p></div><div><small>Worth the effort</small><p>Look beyond the chat itself: who could get into your phone or accounts, or see who you're talking to? Get advice specific to your situation.</p></div><div><small>Convenience trade-off</small><p>More protection can mean more effort, fewer features or harder account recovery. No single app can make you safe from everything.</p></div></div><div><h5>Example apps and services</h5><div><div><small>Messages</small><p>Signal or SimpleX, depending on identity and metadata risks.</p></div><div><small>AI</small><p>Offline local AI (Ollama or LM Studio), when the device itself is safe.</p></div><div><small>Cloud</small><p>Offline encrypted files; Proton Drive if cloud storage is appropriate to the threat.</p></div></div></div></section></div><p>Your job alone doesn't determine your risk. Start with protections that cost you little, and add more when the consequences warrant it. <a href="https://ssd.eff.org/module/your-security-plan/">Security planning (EFF)</a>.</p></section></section>
   </section>
 <section id="messengers"><h2>Messages and calls</h2>
 <details id="app-signal"><summary>Signal — Encryption S · Metadata A</summary><dl>
-<dt>Encryption</dt><dd>PQXDH and Triple Ratchet; DeepMind verified selected security properties of compiled libsignal code (Nov 2026), not the whole app.</dd>
+<dt>Encryption</dt><dd>PQXDH and Triple Ratchet (SPQR); post-quantum ratcheting depends on supporting clients and sessions. DeepMind verified selected security properties of compiled libsignal code in November 2026, not the whole app.</dd>
 <dt>Metadata</dt><dd>Sealed Sender conceals the sender in the delivery envelope, but timing and IP addresses can still link traffic; Mar + Nov 2026 subpoena replies gave only signup + last-connection dates; optional paid phone-free sign-up on Android beta (Signal Login)</dd>
 <dt>Post-quantum protection</dt><dd>PQXDH + SPQR</dd>
 <dt>Backups</dt><dd>Secure Backups is optional. Store the 64-character recovery key separately from your phone.</dd>
-<dt>Account protection</dt><dd>For phone-number registration, enable Registration Lock and keep your Signal PIN safe. With Signal Login, keep the Account ID and Recovery Key safe. Neither replaces the backup key.</dd>
+<dt>Account protection</dt><dd>If you registered with a phone number, enable Registration Lock and keep your Signal PIN safe; it does not replace your backup recovery key. With Signal Login, keep the 32-character Account ID and 64-character Recovery Key safe. The latter restores message history and media from backups.</dd>
 <dt>Jurisdiction</dt><dd>Signal’s terms identify California courts for covered disputes. That does not establish a data storage location.</dd>
 <dt>Verification</dt><dd>DeepMind checked properties of compiled protocol code. This does not certify every part of the app.</dd>
 </dl><h3>Sources</h3><ul>
@@ -81,7 +81,7 @@
 </ul></details>
 <details id="app-simplex"><summary>SimpleX — Encryption A · Metadata S</summary><dl>
 <dt>Encryption</dt><dd>Post-quantum ratchet. The 2026 Trail of Bits audit found unresolved issues: the hybrid handshake does not bind the KEM public key or ciphertext, and security-code validation does not authenticate post-quantum handshake parameters.</dd>
-<dt>Metadata</dt><dd>No user IDs at all; 12 police requests in 2025, nothing handed over</dd>
+<dt>Metadata</dt><dd>SimpleX needs no permanent user ID or phone number. Default transport-session pooling lets a relay link queues belonging to the same user; per-connection isolation is optional. SimpleX reported 12 police requests in 2025 and disclosed no data.</dd>
 <dt>Audit</dt><dd>Trail of Bits reviewed the apps and messaging infrastructure in 2026. SimpleX recommended version 7.1.4 or later after the fixes.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html">SimpleX: Trail of Bits audit (Nov 2026)</a></li>
@@ -89,9 +89,9 @@
 <li><a href="https://simplex.chat/transparency">SimpleX: transparency report</a></li>
 <li><a href="https://simplex.chat/docs/simplex.html">SimpleX: identifiers, relays and local storage</a></li>
 </ul></details>
-<details id="app-whatsapp"><summary>WhatsApp — Encryption A · Metadata B</summary><dl>
+<details id="app-whatsapp"><summary>WhatsApp — Encryption A · Metadata C</summary><dl>
 <dt>Encryption</dt><dd>Personal messages and calls use end-to-end encryption. Chats with businesses using the Meta-hosted Cloud API are not considered end-to-end encrypted.</dd>
-<dt>Metadata</dt><dd>WhatsApp says it does not retain routine delivery logs. Its EEA privacy policy describes optional contact uploading. A valid order may require prospective logging; account and device metadata remain visible.</dd>
+<dt>Metadata</dt><dd>WhatsApp can disclose account, group and contact information where available. Its EEA privacy policy describes optional contact uploading. It says it does not retain routine delivery logs, but a valid legal order may require logging who communicates, when and from which IP address.</dd>
 <dt>Calls</dt><dd>Personal calls use end-to-end encryption.</dd>
 <dt>Backups</dt><dd>Check Chats → Chat backup → End-to-end encrypted backup. Keep the original passkey, password or encryption key available for recovery.</dd>
 <dt>Account protection</dt><dd>Set a two-step verification PIN under Account. Keep your recovery email current.</dd>
@@ -138,7 +138,7 @@
 </ul></details>
 <details id="app-messenger"><summary>Messenger — Encryption B · Metadata C</summary><dl>
 <dt>Encryption</dt><dd>Default end-to-end encryption covers personal messages. Check the encryption status of group, business and Marketplace conversations individually.</dd>
-<dt>Metadata</dt><dd>Meta keeps message + call logs and IPs, even in E2EE chats</dd>
+<dt>Metadata</dt><dd>Meta processes account, device and connection metadata, including in encrypted chats. The available law-enforcement guidance does not establish the exact scope of retained E2EE message and call logs.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://engineering.fb.com/2023/12/06/security/building-end-to-end-security-for-messenger/">Meta: building E2EE for Messenger</a></li>
 <li><a href="https://www.meta.com/safety/communities/law/guidelines/">Meta: law enforcement guidelines</a></li>
@@ -171,14 +171,14 @@
 <li><a href="https://getsession.org/blog/session-development-update-pro-beta-protocol-v2">Session: V2 development and alpha plans</a></li>
 </ul></details>
 <details id="app-line"><summary>LINE — Encryption B · Metadata C</summary><dl>
-<dt>Encryption</dt><dd>Letter Sealing is on by default for supported clients and message types; research found replay, forgery and preview/sticker leaks.</dd>
+<dt>Encryption</dt><dd>Letter Sealing is on by default for supported clients and message types. In the 2026 LINE-Break study a malicious or compromised server could replay, reorder or block messages, and sticker and link previews leaked content. The authors also demonstrated impersonation under specified conditions. Turn off previews for sensitive chats; current remediation is not independently verified.</dd>
 <dt>Metadata</dt><dd>LINE lists transmission times and IP addresses among data that may be disclosed under applicable legal process.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://dl.acm.org/doi/10.1145/3779208.3805983">LINE-Break: cryptanalysis of Letter Sealing (ACM 2026)</a></li>
 <li><a href="https://www.lycorp.co.jp/en/privacy-security/line-encryption-whitepaper-ver2.2.pdf">LINE: encryption design and metadata</a></li>
 </ul></details>
 <details id="app-x-chat"><summary>X Chat — Encryption C · Metadata C</summary><dl>
-<dt>Encryption</dt><dd>No forward secrecy. X provides safety numbers for key verification.</dd>
+<dt>Encryption</dt><dd>No forward secrecy. X backs up private keys in three X-operated Juicebox realms; two are hardware-backed and recovery needs two shares. X says each hardware realm enforces a 20-attempt limit on the four-digit PIN. Compare safety numbers because X supplies contact keys. Message requests are unencrypted until accepted. Adding Grok gives X and SpaceXAI access to messages sent while Grok is present.</dd>
 <dt>Metadata</dt><dd>X processes chat metadata. Reporting a message shares its content and associated metadata with X.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://help.x.com/en/using-x/about-chat">X Help: about Chat</a></li>
@@ -284,7 +284,7 @@
 </ul></details>
 <details id="app-delta-chat"><summary>Delta Chat — Encryption B · Metadata B</summary><dl>
 <dt>Encryption</dt><dd>New chatmail profiles use E2EE. Forward secrecy and active post-quantum sending are not yet established in release use; Autocrypt v2 is planned. Classic email setups can send unencrypted mail.</dd>
-<dt>Metadata</dt><dd>Chatmail relays see random addresses, message size, a randomized date and connection IP addresses. Direct calls can reveal peer IP addresses.</dd>
+<dt>Metadata</dt><dd>Chatmail relays see random addresses, message size, a randomised date and connection IP addresses. Direct calls can reveal peer IP addresses.</dd>
 <dt>Audit</dt><dd>The 2024 SecureJoin analysis concerns contact establishment. It does not certify every mail provider or configuration.</dd>
 <dt>Network exposure</dt><dd>Default relays and classic email accounts have different privacy properties. Check which profile you use.</dd>
 </dl><h3>Sources</h3><ul>
@@ -303,10 +303,10 @@
 </ul></details>
 <details id="app-microsoft-teams"><summary>Microsoft Teams — Encryption D · Metadata D</summary><dl>
 <dt>Encryption</dt><dd>Teams chat uses service-managed encryption. E2EE is optional for eligible one-to-one calls; E2EE meetings require Teams Premium and organizer setup.</dd>
-<dt>Metadata</dt><dd>Authorized compliance staff can search retained work chats using eDiscovery. Organization policies matter.</dd>
+<dt>Metadata</dt><dd>Authorised compliance staff can search retained work chats using eDiscovery. Organisation policies matter.</dd>
 <dt>Calls</dt><dd>Policy dependent. Check E2EE availability for the meeting or one-to-one call. Chat uses a separate system.</dd>
-<dt>Account protection</dt><dd>Review sign-in methods in your work account security info. Available options depend on organization policy.</dd>
-<dt>Retention</dt><dd>Authorized eDiscovery searches can include Teams chat messages. A call setting does not change text retention.</dd>
+<dt>Account protection</dt><dd>Review sign-in methods in your work account security info. Available options depend on organisation policy.</dd>
+<dt>Retention</dt><dd>Authorised eDiscovery searches can include Teams chat messages. A call setting does not change text retention.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://learn.microsoft.com/en-us/microsoftteams/teams-encryption">Teams encryption by feature</a></li>
 <li><a href="https://learn.microsoft.com/en-us/microsoftteams/teams-end-to-end-encryption">Teams E2EE settings</a></li>
@@ -430,7 +430,8 @@
 </ul></details>
 </section>
 <section id="ai"><h2>AI chatbots</h2>
-<p>Ordinary cloud AI decrypts prompts for processing. A verified secure enclave is designed to isolate processing from the hosting provider, but still depends on trusted hardware, attestation, client software and approved code. Offline AI keeps prompts on the device if it really runs offline.</p>
+<p>Ordinary cloud AI decrypts prompts for processing. A attested secure enclave is designed to isolate processing from the hosting provider, but still depends on trusted hardware, attestation, client software and approved code. Offline AI keeps prompts on the device if it really runs offline.</p>
+<p>Physical attacks have undermined some hardware attestation guarantees; isolated processing is not an absolute guarantee. <a href="https://tee.fail/">TEE.fail research</a>.</p>
 <details id="app-ai-local-ai"><summary>Local AI (Ollama, LM Studio) — Offline on your device</summary><dl>
 <dt>Who can read the content?</dt><dd>This grade covers local models running offline. Prompts and replies stay on your device.</dd>
 <dt>Storage and retention</dt><dd>The apps can contact update servers when online. Ollama cloud models send prompts for remote processing and are outside this grade.</dd>
@@ -441,10 +442,10 @@
 <li><a href="https://docs.ollama.com/cloud/faq">Ollama cloud FAQ</a></li>
 <li><a href="https://lmstudio.ai/docs/app/offline">LM Studio offline operation</a></li>
 </ul></details>
-<details id="app-ai-confer"><summary>Confer — Verified enclave</summary><dl>
-<dt>Who can read the content?</dt><dd>Prompts are encrypted from your device straight into a hardware enclave (confidential VM); your app checks its code against a public transparency log first. Built by Signal&#x27;s creator.</dd>
+<details id="app-ai-confer"><summary>Confer — Attested enclave</summary><dl>
+<dt>Who can read the content?</dt><dd>Prompts are encrypted from your device to an attested hardware enclave (confidential VM); the app checks its code against a public transparency log first. Confer remains independent and its founder announced a partnership to bring its privacy technology to Meta AI.</dd>
 <dt>Storage and retention</dt><dd>Confer documents passkey-derived encryption for saved chats and memory. Memory is extracted and searched on your device. Confer says chats are not used for training or ads. Open models only.</dd>
-<dt>Connected services</dt><dd>Google Workspace (Gmail, Calendar, Drive), Fastmail, Notion, scite and Apple Health on iPhone. Custom MCP servers can also be added to connect other tools. Review permissions: data sent to external services is subject to their own controls.</dd>
+<dt>Connected services</dt><dd>Google Workspace (Gmail, Calendar, Drive), Fastmail, Notion, scite and Apple Health on iPhone. Custom MCP servers can also be added to connect other tools. Review permissions: data sent to external services is subject to their own controls. Google connectors use client-side OAuth with PKCE: Confer says its servers do not receive the OAuth tokens or the raw Google results.</dd>
 <dt>Saved history</dt><dd>Encrypted server history; no fixed expiry stated.</dd>
 <dt>Memory</dt><dd>Encrypted cross-chat memory; no fixed expiry stated.</dd>
 <dt>Human access</dt><dd>Confer&#x27;s design keeps stored chat and memory keys on your devices and decrypts prompts only inside verified hardware. This depends on the trusted hardware, client and approved code. No public independent cryptographic attestation audit was verified for this guide.</dd>
@@ -453,8 +454,10 @@
 <li><a href="https://confer.to/blog/2025/12/passkey-encryption">Confer: passkey-derived encryption</a></li>
 <li><a href="https://confer.to/blog/2026/03/encrypted-memory">Confer: encrypted memory (Mar 2026)</a></li>
 <li><a href="https://arstechnica.com/security/2026/01/signal-creator-moxie-marlinspike-wants-to-do-for-ai-what-he-did-for-messaging">Ars Technica: Moxie&#x27;s Confer</a></li>
+<li><a href="https://confer.to/blog/2026/03/encrypted-meta/">Confer: Meta privacy partnership</a></li>
+<li><a href="https://confer.to/blog/2026/04/connectors/">Confer: client-side connectors</a></li>
 </ul></details>
-<details id="app-ai-tinfoil"><summary>Tinfoil — Verified enclave</summary><dl>
+<details id="app-ai-tinfoil"><summary>Tinfoil — Attested enclave</summary><dl>
 <dt>Who can read the content?</dt><dd>Chat runs inside secure enclaves; apps verify the exact open-source code and model weights against transparency logs on every connection.</dd>
 <dt>Storage and retention</dt><dd>Tinfoil says it does not train on chats. Backups are encrypted with device-held keys that Tinfoil says it cannot decrypt, including in response to legal process. Relies on AMD, Intel and NVIDIA hardware security.</dd>
 <dt>Backups</dt><dd>Encrypted backups use keys controlled by the client. Protect your recovery credentials.</dd>
@@ -468,7 +471,7 @@
 <li><a href="https://docs.tinfoil.sh/security">Tinfoil: security design and limitations</a></li>
 <li><a href="https://trust.tinfoil.sh/">Tinfoil: trust centre</a></li>
 </ul></details>
-<details id="app-ai-maple"><summary>Maple — Verified enclave</summary><dl>
+<details id="app-ai-maple"><summary>Maple — Attested enclave</summary><dl>
 <dt>Who can read the content?</dt><dd>Open models in AWS Nitro enclaves, each model in its own attested enclave; the app checks the enclave&#x27;s attestation before sending. On the web, the checking code is served by Maple each time.</dd>
 <dt>Storage and retention</dt><dd>History encrypted and synced. Open source (MIT). Not audited yet; Maple says it&#x27;s working toward SOC 2.</dd>
 <dt>Assurance</dt><dd>Maple publishes attestation details. Its proof page says a SOC 2 audit is still pending.</dd>
@@ -482,26 +485,37 @@
 </ul></details>
 <details id="app-ai-proton-lumo"><summary>Proton Lumo — Provider processing · Limited retention</summary><dl>
 <dt>Who can read the content?</dt><dd>The service decrypts prompts on its GPU servers. Saved history has separate zero-access encryption.</dd>
-<dt>Storage and retention</dt><dd>Proton says it keeps no chat logs or chat metadata and does not train on chats. History uses zero-access encryption. Optional feedback shares an anonymized prompt and reply with the Lumo team.</dd>
+<dt>Storage and retention</dt><dd>Proton says Lumo keeps no chat logs or chat metadata and does not train on ordinary chats. History uses zero-access encryption. Optional feedback shares an anonymised prompt and reply; express permission to use Apertus 1.5 feedback for training is an exception.</dd>
 <dt>No training</dt><dd>Prompts cleared after processing; no chat logs, according to Proton.</dd>
 <dt>Saved history</dt><dd>Zero-access encryption; no fixed expiry verified.</dd>
-<dt>Human access</dt><dd>No routine human review of ordinary chats is described. Using the feedback button sends an anonymized prompt and reply to the Lumo team. Apertus feedback may also go to ETH Zurich and EPFL.</dd>
+<dt>Human access</dt><dd>No routine human review of ordinary chats is described. Feedback sends an anonymised prompt and reply to the Lumo team. Apertus feedback may also go to ETH Zurich and EPFL; model training requires express permission.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://proton.me/support/lumo-privacy">Proton: Lumo privacy</a></li>
 </ul></details>
+<details id="app-ai-brave-leo"><summary>Brave Leo — Provider processing · Limited retention</summary><dl>
+<dt>Who can read the content?</dt><dd>Brave processes prompts and conversation context on its servers. Its anonymising proxy separates requests from your IP address. Page content, tabs or search queries may also be sent when you use those features. Cryptographic exclusion of Brave from readable prompts is not established.</dd>
+<dt>Storage and retention</dt><dd>Brave says chats are not used for training or retained on its servers; large prompts may be cached for minutes. History stays on your device and can optionally be synced. Feedback sends the full conversation and is kept for one year.</dd>
+<dt>No training</dt><dd>Brave says ordinary chats are not used for training.</dd>
+<dt>Content retention</dt><dd>Large prompts may be cached for minutes.</dd>
+<dt>Feedback</dt><dd>Full conversation retained for one year.</dd>
+<dt>Human access</dt><dd>Brave's policy does not describe routine human review of chats. Submitted feedback includes the full conversation and is retained for one year. Server-side processing still requires trust in Brave.</dd>
+</dl><h3>Sources</h3><ul>
+<li><a href="https://brave.com/privacy/browser/#brave-leo">Brave Leo: privacy policy</a></li>
+<li><a href="https://support.brave.app/hc/en-us/articles/20958609786637-How-do-I-use-Brave-Leo">Brave Leo: how it works</a></li>
+</ul></details>
 <details id="app-ai-duck-ai"><summary>Duck.ai — Provider processing · Limited retention</summary><dl>
 <dt>Who can read the content?</dt><dd>DuckDuckGo removes your IP before forwarding prompts. Tinfoil models use secure enclaves. Other providers process prompts on their servers.</dd>
-<dt>Storage and retention</dt><dd>Chats are saved locally by default. Providers cannot train on them. OpenAI and Anthropic may cache prompts in memory for up to an hour. Anthropic also has legal and abuse exceptions.</dd>
-<dt>No training</dt><dd>Providers discard prompts after response, with exceptions.</dd>
-<dt>Content retention</dt><dd>OpenAI / Anthropic caching up to 1 hour; legal or abuse exceptions apply.</dd>
+<dt>Storage and retention</dt><dd>Chats are saved locally by default. Optional end-to-end encrypted Sync &amp; Backup expires after 18 months of inactivity. Providers are contractually prohibited from training on chats. OpenAI and Anthropic may cache prompts in memory for up to an hour; the privacy policy allows a contractual deletion ceiling of 30 days, with safety and legal exceptions.</dd>
+<dt>No training</dt><dd>Providers are contractually required to delete prompts, with exceptions.</dd>
+<dt>Content retention</dt><dd>OpenAI / Anthropic caching up to 1 hour; the policy specifies deletion within 30 days, subject to safety and legal exceptions.</dd>
 <dt>Human access</dt><dd>DuckDuckGo reviews conversations you explicitly share with feedback. It describes automated screening of files and images, not routine human review of text. External providers have limited retention exceptions.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://duckduckgo.com/duckduckgo-help-pages/duckai/ai-chat-privacy">DuckDuckGo: how Duck.ai protects privacy</a></li>
 <li><a href="https://duckduckgo.com/duckai/privacy-terms">Duck.ai privacy policy</a></li>
 </ul></details>
 <details id="app-ai-venice"><summary>Venice — Provider processing · Limited retention</summary><dl>
-<dt>Who can read the content?</dt><dd>Private models use Venice or zero-retention partners. Anonymous models send content to an outside provider with its own policies.</dd>
-<dt>Storage and retention</dt><dd>Anonymous providers may retain content. Check the privacy label before sending. TEE and E2EE modes require Pro.</dd>
+<dt>Who can read the content?</dt><dd>Default Private models use Venice or zero-retention partners and depend on contractual trust. Pro TEE models isolate processing in attested hardware; Pro E2EE models encrypt prompts on your device until they reach the verified enclave. Anonymous models follow external providers' policies.</dd>
+<dt>Storage and retention</dt><dd>Anonymous providers may retain content. Check each model's privacy label. TEE and E2EE require Pro; E2EE mode has no web search or memory.</dd>
 <dt>Private models</dt><dd>No prompt retention beyond processing.</dd>
 <dt>Anonymous models</dt><dd>Provider-specific retention; no universal period.</dd>
 <dt>Human access</dt><dd>Venice says its proxy does not store prompts or replies. Default Private mode relies on contractual trust and transport encryption. Only Pro E2EE protects prompts cryptographically throughout their passage through Venice. Anonymous providers may retain or use content; human review is not ruled out.</dd>
@@ -510,25 +524,27 @@
 <li><a href="https://docs.venice.ai/overview/privacy">Venice docs: privacy</a></li>
 </ul></details>
 <details id="app-ai-microsoft-copilot"><summary>Microsoft Copilot — Provider processing · Other policies</summary><dl>
-<dt>Who can read the content?</dt><dd>Microsoft processes chats. The cited human-review FAQ covers the older app only.</dd>
-<dt>Storage and retention</dt><dd>The updated app does not use chats or files to train foundation models. Without Microsoft 365 you may see ads based on the current conversation. Personalized ads may also use chat history.</dd>
+<dt>Who can read the content?</dt><dd>Microsoft processes chats. The consumer Copilot terms warn that submitted information may be reviewed.</dd>
+<dt>Storage and retention</dt><dd>The updated app excludes chats and files from foundation-model training, not all product improvement. Without Microsoft 365 you may see ads based on the current conversation; personalised ads may use chat history. Sign in by 31 December 2026 to migrate eligible older chats.</dd>
 <dt>No training</dt><dd>Updated consumer app excludes chats from foundation model training.</dd>
 <dt>Saved history</dt><dd>No fixed chat-retention limit verified for the new app.</dd>
-<dt>Human access</dt><dd>Microsoft describes human review for the older app. The linked documents do not establish the updated app&#x27;s review rules.</dd>
+<dt>Human access</dt><dd>The August 2026 consumer Copilot terms explicitly warn against sharing information you do not want Microsoft to review. They do not establish the frequency or scope of human review.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://www.microsoft.com/en-us/privacy/privacystatement">Microsoft: privacy statement</a></li>
 <li><a href="https://support.microsoft.com/en-us/privacy/microsoft-copilot/activity-history">Microsoft: Copilot activity history (new app)</a></li>
 <li><a href="https://support.microsoft.com/en-us/privacy/microsoft-copilot/privacy-controls">Microsoft: Copilot privacy controls</a></li>
 <li><a href="https://support.microsoft.com/en-us/microsoft-copilot/privacy-faq-for-microsoft-copilot">Microsoft: older Copilot privacy FAQ</a></li>
+<li><a href="https://www.microsoft.com/en-us/copilot/termsofuse">Microsoft: consumer Copilot terms</a></li>
+<li><a href="https://support.microsoft.com/en-us/microsoft-365-copilot/learning/changes-microsoft-copilot-app">Microsoft: Copilot app migration</a></li>
 </ul></details>
 <details id="app-ai-mistral-vibe"><summary>Mistral Vibe (ex-Le Chat) — Provider processing · Other policies</summary><dl>
 <dt>Who can read the content?</dt><dd>Mistral can read your chats; staff may occasionally view them (e.g. reported chats).</dd>
 <dt>Storage and retention</dt><dd>Trains on Free, Pro, Teams and Student chats by default; opt out in settings. Labs and Public Preview models and feedback have separate rules. Temporary Chat is not saved to history or used for training; legal retention may apply. Regular chats stay until deletion, subject to grace periods and exceptions.</dd>
-<dt>EU accounts</dt><dd>French provider. GDPR applies. Hosting defaults to the EEA, but some features temporarily transfer data outside the EU. This gives Mistral an advantage over Claude for EEA hosting.</dd>
+<dt>EU accounts</dt><dd>French provider. GDPR applies. Hosting defaults to the EEA, but some features temporarily transfer data outside the EU. Its default EEA hosting is relevant when choosing where data is processed.</dd>
 <dt>Training on/off</dt><dd>Chats kept until chat or account deletion.</dd>
 <dt>Training copies</dt><dd>No fixed period published.</dd>
 <dt>Temporary chat</dt><dd>Not saved in history; no fixed backend period verified.</dd>
-<dt>Human access</dt><dd>Authorized Mistral staff may occasionally view conversations, e.g. when you report or rate a chat.</dd>
+<dt>Human access</dt><dd>Authorised Mistral staff may occasionally view conversations, e.g. when you report or rate a chat.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://legal.mistral.ai/terms/privacy-policy/">Mistral: Vibe retention and product improvement</a></li>
 <li><a href="https://legal.mistral.ai/terms/eu-consumers-terms-of-service/">Mistral: EEA consumer terms</a></li>
@@ -542,7 +558,7 @@
 </ul></details>
 <details id="app-ai-claude"><summary>Claude — Provider processing · Other policies</summary><dl>
 <dt>Who can read the content?</dt><dd>Anthropic can review flagged chats and feedback.</dd>
-<dt>Storage and retention</dt><dd>Anthropic describes a choice about general training without specifying a preselected setting. If enabled, de-identified data may be kept for up to five years. Incognito chats are excluded from general training. Feedback and safety flags have separate rules.</dd>
+<dt>Storage and retention</dt><dd>Anthropic describes general model training on personal plans as opt-out. New users choose a setting during signup; its initial switch position is not documented. If training is allowed, de-identified data may be kept for up to five years. Incognito chats are excluded from general training; feedback and safety flags have separate rules.</dd>
 <dt>EU accounts</dt><dd>Anthropic Ireland is the controller. GDPR applies, but personal data goes to US servers or other countries outside the EEA and UK.</dd>
 <dt>Retention</dt><dd>Flagged inputs and outputs may be held for two years. Trust and safety classification scores can remain for seven.</dd>
 <dt>Training on</dt><dd>Up to 5 years for de-identified training data.</dd>
@@ -559,16 +575,16 @@
 <details id="app-ai-chatgpt"><summary>ChatGPT — Provider processing · Other policies</summary><dl>
 <dt>Who can read the content?</dt><dd>OpenAI can read your chats.</dd>
 <dt>Storage and retention</dt><dd>Personal Free, Plus and Pro workspaces have model improvement enabled by default; turn it off in Data controls. Deleted chats are scheduled for removal within 30 days unless already de-identified or retained for legal or security needs. Temporary chats are excluded from general training and normally removed within 30 days.</dd>
-<dt>Settings</dt><dd>Turn off Improve the model for everyone to exclude new conversations from training. This does not exclude all authorized human access.</dd>
+<dt>Settings</dt><dd>Turn off Improve the model for everyone to exclude new conversations from training. This does not exclude all authorised human access.</dd>
 <dt>Training on/off</dt><dd>Saved until deleted; removal within 30 days after deletion.</dd>
 <dt>Training copies</dt><dd>No fixed retention limit published.</dd>
 <dt>Temporary chat</dt><dd>Up to 30 days.</dd>
-<dt>Human access</dt><dd>Authorized OpenAI staff and outside contractors may read chats for abuse or security investigations, support, legal matters, and to improve models (only the last one stops if you opt out). OpenAI logs every access.</dd>
+<dt>Human access</dt><dd>Authorised OpenAI staff and outside contractors may read chats for abuse or security investigations, support, legal matters, and to improve models (only the last one stops if you opt out). OpenAI logs every access.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://openai.com/policies/eu-privacy-policy/">OpenAI: EU privacy policy</a></li>
 <li><a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt">OpenAI: data controls</a></li>
 <li><a href="https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt">OpenAI: chat retention</a></li>
-<li><a href="https://help.openai.com/en/articles/7039943-how-openai-handles-data-in-consumer-services">OpenAI: authorized human access to content</a></li>
+<li><a href="https://help.openai.com/en/articles/7039943-how-openai-handles-data-in-consumer-services">OpenAI: authorised human access to content</a></li>
 </ul></details>
 <details id="app-ai-perplexity"><summary>Perplexity — Provider processing · Other policies</summary><dl>
 <dt>Who can read the content?</dt><dd>Perplexity can read your searches and chats.</dd>
@@ -581,15 +597,15 @@
 <li><a href="https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity">Perplexity: data collection</a></li>
 </ul></details>
 <details id="app-ai-grok"><summary>Grok — Provider processing · Other policies</summary><dl>
-<dt>Who can read the content?</dt><dd>xAI can read your chats; authorized staff may review them.</dd>
-<dt>Storage and retention</dt><dd>Trains by default unless you turn off &#x27;Improve the model&#x27;. Signed out, some regions get no opt-out. Private Chats are excluded from training and normally removed within 30 days. De-identified or pseudonymized data detached from your account may remain, as can records needed for safety, security or legal reasons.</dd>
+<dt>Who can read the content?</dt><dd>SpaceXSI can read your chats; authorised staff may review them.</dd>
+<dt>Storage and retention</dt><dd>Trains by default unless you turn off &#x27;Improve the model&#x27;. Signed out, some regions get no opt-out. Private Chats are excluded from training and normally removed within 30 days. De-identified or pseudonymised data detached from your account may remain, as can records needed for safety, security or legal reasons.</dd>
 <dt>Training on/off</dt><dd>Saved until deleted; removal within 30 days.</dd>
 <dt>Training copies</dt><dd>No fixed period published.</dd>
 <dt>Private Chat</dt><dd>Within 30 days; excluded from training.</dd>
-<dt>Human access</dt><dd>Authorized staff may review conversations for model improvement, misuse investigations or legal compliance. The FAQ does not specify which review rules apply to Private Chat.</dd>
+<dt>Human access</dt><dd>Authorised staff may review conversations for model improvement, misuse investigations or legal compliance. The FAQ does not specify which review rules apply to Private Chat.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://x.ai/legal/europe-privacy-policy-addendum">Grok: European privacy addendum</a></li>
-<li><a href="https://x.ai/legal/faq">xAI: consumer FAQ</a></li>
+<li><a href="https://x.ai/legal/faq">SpaceXSI: consumer FAQ</a></li>
 <li><a href="https://help.x.com/en/using-x/about-grok">X Help: about Grok</a></li>
 </ul></details>
 <details id="app-ai-gemini"><summary>Gemini — Provider processing · Other policies</summary><dl>
@@ -655,7 +671,7 @@
 </section>
 <section id="agent"><h2>AI agents</h2>
 <details id="app-agent-muse"><summary>Muse (Meta)</summary><dl>
-<dt>Who can read the content?</dt><dd>A cloud computer with optional Confidential VM, subject to region, rollout and subscription.</dd>
+<dt>Who can read the content?</dt><dd>Muse normally runs in a Secure VM that Meta can access when necessary. Training starts on. An optional paid Confidential VM provides additional isolation, subject to its documented exceptions.</dd>
 <dt>Protection</dt><dd>Optional confidential VM</dd>
 <dt>Where the agent runs</dt><dd>Muse runs on a computer hosted by Meta. Confidential VM requires an active paid subscription. If unpaid, Muse reverts to a regular Secure VM; confidential data is deleted after 30 days unless the subscription is renewed or the data exported.</dd>
 <dt>Who can access the content?</dt><dd>With Confidential VM, Meta says it can&#x27;t read your chats, memories or files, apart from the exceptions it lists. The regular mode makes no such promise.</dd>
@@ -689,26 +705,27 @@
 <li><a href="https://claude.com/resources/articles/claude-duet-safety-privacy-and-security">Duet safety, privacy and security</a></li>
 </ul></details>
 <details id="app-agent-grok"><summary>Grok Bot</summary><dl>
-<dt>Who can read the content?</dt><dd>Your bots share a cloud computer. Other users are kept out, but privacy from xAI isn&#x27;t proven.</dd>
+<dt>Who can read the content?</dt><dd>Your bots share a cloud computer. Other users are kept out, but privacy from SpaceXSI isn&#x27;t proven.</dd>
 <dt>Protection</dt><dd>Provider-hosted</dd>
-<dt>Where the agent runs</dt><dd>xAI gives your bots a cloud computer that stays around between tasks.</dd>
+<dt>Where the agent runs</dt><dd>SpaceXSI gives your bots a cloud computer that stays around between tasks.</dd>
 <dt>Who can access the content?</dt><dd>We haven&#x27;t verified that only you can decrypt its chats or saved state. Encryption during transfer and storage isn&#x27;t enough to establish that.</dd>
 <dt>Memory and credentials</dt><dd>Your bots may share the same computer, files and signed-in accounts.</dd>
-<dt>More details</dt><dd>If you connect an account or save something on its computer, consider what your other bots might be able to access. The public documentation doesn&#x27;t establish that xAI itself is locked out across all agent functions.</dd>
+<dt>More details</dt><dd>If you connect an account or save something on its computer, consider what your other bots might be able to access. The public documentation doesn&#x27;t establish that SpaceXSI itself is locked out across all agent functions.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://x.ai/bot">Grok Bot</a></li>
 <li><a href="https://x.ai/news/introducing-grok-bot">Grok Bot introduction</a></li>
 </ul></details>
 <details id="app-agent-gemini"><summary>Gemini Tasks</summary><dl>
-<dt>Who can read the content?</dt><dd>Gemini can keep tasks running from Google&#x27;s cloud, using connected apps and signed-in websites.</dd>
+<dt>Who can read the content?</dt><dd>Gemini can run tasks in Google&#x27;s cloud using connected apps and signed-in websites. Tasks require a personal account with History on and are not currently available in the EEA, UK, Switzerland or Nigeria.</dd>
 <dt>Protection</dt><dd>Provider-hosted</dd>
-<dt>Where the agent runs</dt><dd>Tasks run on Google&#x27;s servers, which can include a remote computer and browser.</dd>
+<dt>Where the agent runs</dt><dd>Tasks run on Google&#x27;s servers and can use its remote browser. This is distinct from Chrome auto browse.</dd>
 <dt>Who can access the content?</dt><dd>We haven&#x27;t verified user-only encryption for ordinary task requests or results.</dd>
 <dt>Memory and credentials</dt><dd>It can work with connected apps, browser sessions, schedules and instructions. Think about what personal information those might contain.</dd>
 <dt>More details</dt><dd>Google&#x27;s privacy notice explains what it collects and how long it keeps data. Connected services have rules of their own. Turning off training doesn&#x27;t stop Google processing a request.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://support.google.com/gemini/answer/13594961?hl=en">Gemini Apps Privacy Hub</a></li>
-<li><a href="https://support.google.com/gemini/answer/16821166?hl=en">Google: Gemini Tasks and connected apps</a></li>
+<li><a href="https://support.google.com/gemini/answer/17094507">Google: Tasks in Gemini</a></li>
+<li><a href="https://gemini.google/overview/productivity">Google: Tasks in Gemini overview</a></li>
 </ul></details>
 <details id="app-agent-manus"><summary>Manus Cloud Computer</summary><dl>
 <dt>Who can read the content?</dt><dd>A Linux computer that stays running in the cloud, even when you&#x27;re not using it.</dd>
@@ -722,7 +739,7 @@
 <li><a href="https://help.manus.im/en/articles/11711838-how-can-manus-ensure-the-security-of-user-information">Security of user information</a></li>
 </ul></details>
 <details id="app-agent-hark"><summary>Hark</summary><dl>
-<dt>Who can read the content?</dt><dd>Remembers your work and uses a cloud computer. Its login vault doesn&#x27;t make the whole chat private from Hark.</dd>
+<dt>Who can read the content?</dt><dd>Remembers your work and uses a cloud computer. Hark protects logins separately; chat content may still be accessible to the provider.</dd>
 <dt>Protection</dt><dd>Provider-hosted</dd>
 <dt>Where the agent runs</dt><dd>Hark runs on a cloud computer and keeps a long-term memory.</dd>
 <dt>Who can access the content?</dt><dd>Hark describes limits and audits on employee access. We haven&#x27;t verified that the company itself is cryptographically locked out.</dd>
@@ -737,7 +754,7 @@
 <dt>Where the agent runs</dt><dd>Run Hermes on your computer or a remote server, with a local or cloud model.</dd>
 <dt>Who can access the content?</dt><dd>With a local model, prompts can stay on your hardware. If you choose a cloud model, it receives whatever Hermes sends it.</dd>
 <dt>Memory and credentials</dt><dd>Hermes keeps its memory in files on the computer it&#x27;s running on. It may include those memories in future model requests.</dd>
-<dt>More details</dt><dd>Think about disk encryption, who can access the computer and which tools you let it use. External services and messaging apps can still receive data. Being open source doesn&#x27;t make everything encrypted.</dd>
+<dt>More details</dt><dd>Think about disk encryption, who can access the computer and which tools you let it use. External services and messaging apps can still receive data. Open-source code helps inspection; encryption depends on how each component is configured.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent documentation</a></li>
 <li><a href="https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/memory.md">Persistent memory</a></li>
@@ -748,7 +765,7 @@
 <dt>Where the agent runs</dt><dd>Run the agent on your own machine or a remote server, then choose a local or external model.</dd>
 <dt>Who can access the content?</dt><dd>A local model can keep prompts away from external AI providers. A cloud model can read whatever OpenClaw sends it.</dd>
 <dt>Memory and credentials</dt><dd>Keep the agent&#x27;s saved data and logins protected on its computer. Connected apps have their own access rules.</dd>
-<dt>More details</dt><dd>Hosting the agent yourself doesn&#x27;t make the cloud model local. Limit tool access, secure the computer and check what each connection can see. Self-hosting is not the same thing as E2EE.</dd>
+<dt>More details</dt><dd>Hosting the agent yourself doesn&#x27;t make the cloud model local. Limit tool access, secure the computer and check what each connection can see. Data sent to a cloud model can still be read by that model provider.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://docs.openclaw.ai/gateway/local-models">Local models</a></li>
 <li><a href="https://docs.openclaw.ai/providers">Model providers</a></li>
@@ -767,7 +784,6 @@
 <li><a href="https://engineering.fb.com/2025/04/29/security/whatsapp-private-processing-ai-tools/">WhatsApp Private Processing</a></li>
 <li><a href="https://blog.whatsapp.com/catch-up-on-conversations-with-private-message-summaries">Private message summaries</a></li>
 <li><a href="https://blog.whatsapp.com/get-the-tone-of-your-message-right-with-private-writing-help">Private writing help</a></li>
-<li><a href="https://about.fb.com/news/2023/09/privacy-matters-metas-generative-ai-features">Meta: how generative AI handles conversations</a></li>
 <li><a href="https://faq.whatsapp.com/2089630958184255">WhatsApp: Private Processing and availability</a></li>
 <li><a href="https://faq.whatsapp.com/757041863725594?cms_platform=iphone">WhatsApp: Private Processing defaults and controls</a></li>
 <li><a href="https://faq.whatsapp.com/1207413184018819">WhatsApp: regional rollout</a></li>
@@ -782,14 +798,13 @@
 <li><a href="https://support.google.com/mail/answer/14615114?hl=en-EU">Gemini in Gmail and Workspace</a></li>
 <li><a href="https://support.google.com/gemini/answer/16836988?hl=en">Connected Apps personalization</a></li>
 <li><a href="https://support.google.com/gemini/answer/14599070?hl=en-gb">Gemini in Google Messages</a></li>
-<li><a href="https://support.google.com/gemini/answer/14599070?hl=en">Google: Gemini in Messages is not E2EE</a></li>
 </ul></details>
 <details id="app-integration-copilot"><summary>Copilot in Microsoft apps</summary><dl>
 <dt>Who can read the content?</dt><dd>Microsoft can process the content you ask Copilot to use. Copilot inside Microsoft 365 has separate no-training rules.</dd>
 <dt>Where it appears</dt><dd>Outlook · Teams · Microsoft 365</dd>
-<dt>Who can access the content?</dt><dd>Copilot can read the emails, files and other data it has permission to use. Adding AI to an app doesn&#x27;t make that content E2EE.</dd>
+<dt>Who can access the content?</dt><dd>Copilot can read the emails, files and other data it has permission to use. AI features can process readable content even within another app.</dd>
 <dt>Processing</dt><dd>Microsoft says prompts, answers and file contents in Microsoft 365 apps for home aren&#x27;t used to train foundation models. Work and school Copilot Chat also excludes that training and has its own enterprise safeguards.</dd>
-<dt>More details</dt><dd>No training doesn&#x27;t mean no history. Work and school Copilot Chat logs requests and answers, which authorised IT admins can inspect. Copilot in Outlook can also use other mail accounts you&#x27;ve connected to Outlook.</dd>
+<dt>More details</dt><dd>History can remain stored even when training is disabled. Work and school Copilot Chat logs requests and answers, which authorised IT admins can inspect. Copilot in Outlook can also use other mail accounts you&#x27;ve connected to Outlook.</dd>
 </dl><h3>Sources</h3><ul>
 <li><a href="https://support.microsoft.com/en-gb/privacy/copilot-in-microsoft-365-apps-for-home-your-data-and-privacy">Microsoft 365 home privacy</a></li>
 <li><a href="https://support.microsoft.com/en-us/privacy/data-protection-when-using-microsoft-365-copilot-chat-for-work-or-school">Work and school Copilot data protection</a></li>
@@ -810,9 +825,9 @@
 <li><a href="https://security.apple.com/documentation/private-cloud-compute/appendix_appleintelligencereport">Apple Intelligence Report</a></li>
 </ul></details>
 <details id="app-integration-grok"><summary>Grok on X</summary><dl>
-<dt>Who can read the content?</dt><dd>X can share public activity and AI chats with xAI. You can adjust training and personalisation separately.</dd>
+<dt>Who can read the content?</dt><dd>X can share public activity and AI chats with SpaceXSI. You can adjust training and personalisation separately.</dd>
 <dt>Where it appears</dt><dd>X (Twitter)</dd>
-<dt>Who can access the content?</dt><dd>Grok gets whatever you send it. X says it may share your public posts, interactions and Grok questions and answers with xAI. That&#x27;s different from a private encrypted chat with another person.</dd>
+<dt>Who can access the content?</dt><dd>Grok gets whatever you send it. X says it may share your public posts, interactions and Grok questions and answers with SpaceXSI. That&#x27;s different from a private encrypted chat with another person.</dd>
 <dt>Processing</dt><dd>X offers separate settings for training and personalisation. Making your posts private limits public exposure. Turning off training doesn&#x27;t stop Grok processing your request.</dd>
 <dt>More details</dt><dd>Look for Grok &amp; Third-party Collaborators in X&#x27;s privacy settings. A public post and a conversation with AI can have very different audiences; the AI doesn&#x27;t automatically inherit the security of the original message.</dd>
 </dl><h3>Sources</h3><ul>
@@ -836,6 +851,7 @@
 </dl><h3>Sources</h3><ul>
 <li><a href="https://help.mega.io/security/data-protection/zero-knowledge-encryption">MEGA · Security</a></li>
 <li><a href="https://mega-caveat.github.io/">MEGA cryptanalysis (2023)</a></li>
+<li><a href="https://mega-awry.io/">MEGA: Malleable Encryption Goes Awry</a></li>
 </ul></details>
 <details id="app-cloud-proton-drive"><summary>Proton Drive — End-to-end encryption by default</summary><dl>
 <dt>Who can read the content?</dt><dd>Proton encrypts file contents and names end to end. Its security model also describes which metadata remains visible.</dd>
@@ -918,5 +934,5 @@
 </section>
 <section id="grading"><section>
     <div><h2>How it's graded</h2></div>
-    <p>The grades are about who can access content and metadata, not an overall app safety score.</p><details><summary>Messages and calls</summary><div><p>S — Default E2EE with unusually strong documented protocol protection, such as post-quantum protection or formal verification.</p><p>A — Strong default E2EE.</p><p>B — E2EE with important limitations (such as unencrypted fallbacks or protocol caveats).</p><p>C — Partial or optional E2EE.</p><p>D — No verified message E2EE. A provisional D means evidence is insufficient.</p><p>F — No E2EE and weak or legacy protection.</p><p>Grades cover message content; call protection is shown separately where known.</p></div></details><details><summary>Metadata</summary><div><p>These grades concern what the service can learn about you, what it retains and what it has disclosed. Message encryption alone doesn't hide who you contact.</p><p>S — Designed to make linking participants difficult. A — Minimal documented records. B — Can see some metadata, with limited documented retention.</p><p>C — Can link communication to accounts. D — Extensive account/contact visibility or readable content. F — Weak legacy or intrusive collection environments.</p><p>Unknown retention is not proof of either good or bad privacy.</p></div></details><details><summary>AI</summary><div><p>Offline: prompts stay on your device when the model runs offline.</p><p>Verified enclave: prompts are readable within isolated hardware, subject to verification and hardware/software trust.</p><p>Provider processing: the service can process readable prompts; some providers document limited retention. Training, storage and connected tools are separate questions.</p></div></details><details><summary>Email and cloud</summary><div><p>Email: groups distinguish E2EE within the service from provider-readable mail by default. Mail to other providers may have different protection; addresses and other metadata can remain visible.</p><p>Cloud: groups distinguish default E2EE, optional E2EE and provider-managed keys for personal accounts. Business-only encryption is noted separately.</p></div></details><details><summary>Evidence and limitations</summary><div><p>Default settings are the baseline. Sources, audits and documented exceptions are in each profile. Within a grade, ordering is approximate; ties aren't meaningful security differences.</p><p>No grade guarantees safety. A compromised device, unsafe backup or unsuitable settings can defeat strong encryption. Choose protection based on your situation.</p></div></details><p>Found something outdated? <a href="https://x.com/rogueletter">Tell me on X.</a></p></section></section>
+    <p>The grades are about who can access content and metadata, not an overall app safety score.</p><details><summary>Messages and calls</summary><div><p>S — Default E2EE with unusually strong documented protocol protection, such as post-quantum protection or formal verification.</p><p>A — Strong default E2EE.</p><p>B — E2EE with important limitations (such as unencrypted fallbacks or protocol caveats).</p><p>C — Partial or optional E2EE.</p><p>D — No verified message E2EE. A provisional D means evidence is insufficient.</p><p>F — No E2EE and weak or legacy protection.</p><p>Encryption grades cover messages in transit. Backup protection and call protection are shown separately. Unresolved audit findings can limit a grade according to their severity, scope and exploitability.</p></div></details><details><summary>Metadata</summary><div><p>These grades concern what the service can learn about you, what it retains and what it has disclosed. Message encryption alone doesn't hide who you contact.</p><p>S — Designed to make linking participants difficult. A — Minimal documented records. B — Can see some metadata, with limited documented retention.</p><p>C — Can link communication to accounts. D — Extensive account/contact visibility or readable content. F — Weak legacy or intrusive collection environments.</p><p>Unknown retention is not proof of either good or bad privacy. We consider whether an operator can link accounts, identify participants, or retain contacts and group membership, not just how much it discloses. Peer IP exposure is a separate risk, not evidence of central logging. We consider whether an operator can link accounts, identify participants, or retain contacts and group membership, not just how much it discloses. Peer IP exposure is a separate risk, not evidence of central logging.</p></div></details><details><summary>AI</summary><div><p>Offline: prompts stay on your device when the model runs offline.</p><p>Attested enclave: the app checks the server before sending. Prompts are readable inside isolated hardware; protection depends on the app, chip makers and approved code.</p><p>Provider processing: the service can process readable prompts; some providers document limited retention. Training, storage and connected tools are separate questions.</p></div></details><details><summary>Email and cloud</summary><div><p>Email: groups distinguish E2EE within the service from provider-readable mail by default. Mail to other providers may have different protection; addresses and other metadata can remain visible.</p><p>Cloud: groups distinguish default E2EE, optional E2EE and provider-managed keys for personal accounts. Business-only encryption is noted separately.</p></div></details><details><summary>Evidence and limitations</summary><div><p>Default settings are the baseline. Sources, audits and documented exceptions are in each profile. Within a grade, ordering is approximate; ties aren't meaningful security differences.</p><p>No grade guarantees safety. A compromised device, unsafe backup or unsuitable settings can defeat strong encryption. Choose protection based on your situation.</p></div></details><p>Found something outdated? <a href="https://x.com/rogueletter">Tell me on X.</a></p></section></section>
 </main></body></html>
