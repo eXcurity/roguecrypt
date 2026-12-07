@@ -1376,6 +1376,66 @@ html[data-reading=simple] .protoTable th:nth-child(3),html[data-reading=simple] 
 @container(max-width:519px){.rcDiagramFrame[data-diagram=trust] .rcDiagramHint{display:block}}
 @media(max-width:820px){#aiLab .aArchitecture .aTrack{font-size:11px}#aiLab .aArchitecture .aHostLabel{font-size:11px}}
 
+
+/* Compact mobile diagram experiment. Desktop geometry stays untouched. */
+#aiLab .aMobileFlow{display:none}
+@media(max-width:820px){
+.rcDiagramFrame .rcDiagramHint{display:none!important}
+.rcDiagramFrame .rcDiagramScroll{overflow:hidden}
+.rcDiagramFrame[data-diagram=ai] .aArchitecture,
+.rcDiagramFrame[data-diagram=message] .labRoute,
+.rcDiagramFrame[data-diagram=tls] .tlsVisual,
+.rcDiagramFrame[data-diagram=trust] .trustChain{min-width:0;width:100%}
+@container(max-width:719px){
+#aiLab .aArchitecture{height:360px}
+#aiLab .aArchitectureLines .aDesktopFlow{display:none}
+#aiLab .aArchitectureLines .aMobileFlow{display:inline}
+#aiLab .aArchitecture>.aNode[data-ai-actor=client]{left:2%;top:51.25%;width:28%;height:30%;padding:4px 2px;gap:4px}
+#aiLab .aArchitecture .aProof{left:22%;width:56%;gap:5px;padding:4px;font-size:11px;line-height:1.2}
+#aiLab .aArchitecture .aProofIcon{font-size:14px;padding:3px 4px}
+#aiLab .aArchitecture .aProof small,#aiLab .aArchitecture .aHostLabel small{font-size:10px;line-height:1.25;margin-top:2px}
+#aiLab .aArchitecture .aHost{left:61%;top:31%;width:37%;height:63%;padding:0}
+#aiLab .aArchitecture .aHostLabel{left:2%;top:1%;width:96%;max-width:none;height:38%;padding:2px;gap:2px;justify-content:center;flex-direction:column;text-align:center;font-size:10px;line-height:1.2}
+#aiLab .aArchitecture .aHostLabel>svg{width:14px;height:14px}
+#aiLab .aArchitecture .aHost .aNode{left:4%;top:38%;width:92%;height:55%;padding:3px 2px;gap:3px}
+#aiLab .aArchitecture .aNode{font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+#aiLab .aArchitecture .aNode small{font-size:10px;line-height:1.25}
+#aiLab .aArchitecture .aNode>svg{width:20px;height:20px}
+#aiLab .aArchitecture .aNode[data-ai-actor=model] .securityLock{width:29px;height:29px}
+#aiLab .aArchitecture .aNode[data-ai-actor=model] .aLockBlocked{font-size:28px}
+#aiLab .aArchitecture .aTracks{left:30%;top:52.2%;width:32.5%;height:26%}
+#aiLab .aArchitecture .aTrack{left:1%;width:98%;height:35%;padding:1px;font-size:10px;line-height:1.15;background:transparent;overflow-wrap:anywhere}
+#aiLab .aArchitecture .aDecryptDemo{gap:2px;margin:2px 0 0;font-size:9px;line-height:1.1}
+#aiLab .aArchitecture .aDecryptIcon,#aiLab .aArchitecture .aDecryptIcon .securityLock{width:14px;height:14px}
+#aiLab[data-mode=provider] .aArchitecture .aHostLabel>svg{display:none}
+}
+@container(max-width:509px){
+.labRoute{grid-template-columns:minmax(0,1fr) minmax(0,.54fr) minmax(0,1fr) minmax(0,.54fr) minmax(0,1fr);padding:20px 0 10px}
+.labNode{padding:7px 2px;min-height:106px;gap:4px}
+.labNode strong{font-size:11px;line-height:1.25}
+.labNode .labStatus{font-size:10px;line-height:1.25}
+.labNode svg{width:22px;height:22px}
+.labWire small{font-size:9px;line-height:1.15}
+.labPacket{width:14px;height:14px}
+.labPacket svg,.labPacket .securityLock{width:11px;height:11px}
+}
+@container(max-width:439px){
+#v-learn .tlsVisual{gap:4px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr)}
+#v-learn .tlsNode,#v-learn .tlsWire{padding:7px 3px;gap:5px;font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+#v-learn .tlsNode small{font-size:10px;line-height:1.25}
+#v-learn .tlsServer small{flex-direction:column;gap:2px}
+#v-learn .tlsNode>svg,#v-learn .tlsWire>svg{width:20px;height:20px}
+}
+@container(max-width:519px){
+#aiClaims .trustChain{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) 10px minmax(0,1fr);gap:3px}
+#aiClaims .trustNode{padding:8px 3px;gap:4px}
+#aiClaims .trustNode b{font-size:11px;line-height:1.25}
+#aiClaims .trustNode span{font-size:10px;line-height:1.25}
+#aiClaims .trustNode svg{width:21px;height:21px}
+#aiClaims .trustArrow{font-size:14px}
+}
+}
+
 </style><!--
 Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
 
@@ -2535,12 +2595,11 @@ Object.assign(PT,{'Understanding security claims':'Compreender as alegações de
 
  const architecture=(()=>{
  const line=(d,cls='')=>'<path class="aFlowLine '+cls+'" d="'+d+'" marker-end="url(#aiFlowArrow)"/>';
- const packet=(d,start,end)=>'<circle class="aFlowPacket" r="4" fill="currentColor" opacity="0"><animateMotion path="'+d+'" dur="5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;'+start+';'+end+';1"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;'+start+';'+(start+.012)+';'+(end-.012)+';'+end+';1" dur="5s" repeatCount="indefinite"/></circle>';
+ const packet=(d,start,end,mobile=false)=>'<circle class="aFlowPacket" r="'+(mobile?7:4)+'" fill="currentColor" opacity="0"><animateMotion path="'+d+'" dur="5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;'+start+';'+end+';1"/><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;'+start+';'+(start+.012)+';'+(end-.012)+';'+end+';1" dur="5s" repeatCount="indefinite"/></circle>';
  const p1='M810 205 V65 H680',p2='M350 65 H140 V205',req='M260 249 H685',rep='M685 302 H260';
+ const paths=(p1,p2,req,rep,mobile=false)=>(encrypted?line(p1,'proofPath')+line(p2,'proofPath')+packet(p1,.015,.16,mobile)+packet(p2,.17,.31,mobile):'')+line(req,blocked?'blockedPath':'')+line(rep,blocked?'blockedPath':'')+(blocked?'':packet(req,.35,.61,mobile)+packet(rep,.67,.93,mobile));
  return '<svg class="aArchitectureLines" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="aiFlowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="currentColor" stroke-width="1.4"/></marker></defs>'+
- (encrypted?line(p1,'proofPath')+line(p2,'proofPath')+packet(p1,.015,.16)+packet(p2,.17,.31):'')+
- line(req,blocked?'blockedPath':'')+line(rep,blocked?'blockedPath':'')+
- (blocked?'':packet(req,.35,.61)+packet(rep,.67,.93))+'</svg>';
+ '<g class="aDesktopFlow">'+paths(p1,p2,req,rep)+'</g><g class="aMobileFlow">'+paths('M795 220 V65 H780','M220 65 H160 V205','M300 249 H625','M625 302 H300',true)+'</g></svg>';
 })();
  root.innerHTML='<p>'+t('Choose how your prompt is processed. Select any part of the diagram to see what it can access.|Escolhe como é processado o pedido. Seleciona qualquer parte do diagrama para ver a que tem acesso.')+'</p><div class="aLabControls" role="group" aria-label="'+t('Processing method|Método de processamento')+'"><button type="button" data-ai-mode="enclave" aria-pressed="'+encrypted+'">'+t('Attested enclave|Enclave atestado')+'</button><button type="button" data-ai-mode="provider" aria-pressed="'+!encrypted+'">'+t('Ordinary AI|IA normal')+'</button><button type="button" class="aLabFail" data-ai-fail aria-pressed="'+blocked+'" '+(!encrypted?'disabled':'')+'>'+t(blocked?'Restore verification|Restaurar verificação':'Test failed verification|Testar falha de verificação')+'</button></div><div class="rcDiagramFrame" data-diagram="ai"><p class="rcDiagramHint">'+t('Swipe to see the full diagram →|Desliza para ver o diagrama completo →')+'</p><div class="rcDiagramScroll" tabindex="0" role="region" aria-label="'+t('Scrollable diagram|Diagrama deslocável')+'"><div class="aLabRoute aArchitecture">'+architecture+node('client','Your device|O teu dispositivo','Prompt readable|Pedido legível')+'<button type="button" class="aProof" data-ai-actor="proof" aria-pressed="'+pressed('proof')+'"><span class="aProofIcon" aria-hidden="true">'+(blocked?'×':encrypted?'✓':'—')+'</span><span><b>'+t(encrypted?'Hardware attestation|Atestação de hardware':'No enclave attestation|Sem atestação de enclave')+'</b><small>'+t(blocked?'Proof rejected|Prova rejeitada':encrypted?'Signed proof · verified by client|Prova assinada · verificada pelo cliente':'Only service identity checked|Apenas identidade do serviço verificada')+'</small></span></button><div class="aTracks">'+track('request',blocked?'Prompt blocked|Pedido bloqueado':encrypted?'Encrypted prompt →|Pedido cifrado →':'TLS-encrypted prompt →|Pedido cifrado por TLS →','request '+(blocked?'blocked':''))+track('reply',blocked?'No response|Sem resposta':encrypted?'← Encrypted reply|← Resposta cifrada':'← TLS-encrypted reply|← Resposta cifrada por TLS','response reverse '+(blocked?'blocked':''))+'</div><div class="aHost"><button type="button" class="aHostLabel" data-ai-actor="host" aria-pressed="'+pressed('host')+'">'+svg('host')+'<span><b>'+t(encrypted?'Hosting server|Servidor de alojamento':'Provider server|Servidor do fornecedor')+'</b><small>'+t(encrypted?'Outside the protected hardware|Fora do hardware protegido':'Decrypts your prompt here|Decifra o pedido aqui')+'</small>'+(!encrypted?'<span class="aDecryptDemo" aria-hidden="true"><span class="aDecryptIcon">'+securityLock('strong')+securityLock('open')+'</span><span class="aDecryptCaption">'+t('Encrypted → readable|Cifrado → legível')+'</span></span>':'')+'</span></button>'+node('model',encrypted?'Secure enclave / AI|Enclave seguro / IA':'AI model|Modelo de IA',blocked?'No prompt received|Nenhum pedido recebido':encrypted?'Decrypted and processed inside hardware|Decifrado e processado dentro do hardware':'Prompt is readable by the provider|O fornecedor consegue ler o pedido')+'</div></div></div></div><div class="aLabStatus" role="status">'+t(blocked?'× Verification failed — request blocked|× Verificação falhou — pedido bloqueado':encrypted?'✓ Verified destination — encrypted channel|✓ Destino verificado — canal cifrado':'Your prompt is encrypted on the way, not while the provider reads it. The provider decrypts it, runs the AI and encrypts the reply for the trip back.|O pedido está cifrado no percurso, não quando o fornecedor o lê. O fornecedor decifra-o, executa a IA e cifra a resposta para o percurso de volta.')+'</div>'+(!encrypted?'<p class="aProviderExamples">'+t('Example: ChatGPT (OpenAI), Claude (Anthropic), or Gemini (Google) in ordinary cloud chat mode.|Exemplo: ChatGPT (OpenAI), Claude (Anthropic) ou Gemini (Google) no modo de conversa normal na nuvem.')+'</p>':'')+'<div class="aLabInspect" aria-live="polite">'+info()+'</div><p class="aLabFoot">'+t('Illustration only, no actual prompt is sent. Real designs and verification requirements differ.|Apenas ilustração; nenhum pedido real é enviado. Os sistemas reais e os requisitos de verificação variam.')+'</p>';
  }
