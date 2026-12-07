@@ -8,6 +8,17 @@
 <meta property="og:title" content="roguecrypt · Who holds the keys?">
 <meta property="og:description" content="Who can decrypt your messages, calls, prompts and files?">
 <meta name="theme-color" content="#f7f4ec">
+<script>
+(function(){
+ try{
+  var theme=localStorage.getItem('roguecrypt.theme');
+  if(theme==='dark'||theme==='paper'||theme==='terminal'){
+   document.documentElement.setAttribute('data-theme',theme);
+   document.querySelector('meta[name="theme-color"]').content=theme==='paper'?'#f7f4ec':theme==='terminal'?'#0b0f14':'#0e141a';
+  }
+ }catch(e){}
+})();
+</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%230b1520%22%2F%3E%3Cpath%20d%3D%22M2%2010V3h7M23%203h7v7M30%2022v7h-7M9%2029H2v-7%22%20fill%3D%22none%22%20stroke%3D%22%2370e6cb%22%20stroke-width%3D%221.7%22%2F%3E%3Cpath%20d%3D%22M9%2024V8h9a5%205%200%200%201%200%2010h-9M17%2018l7%206%22%20fill%3D%22none%22%20stroke%3D%22%2370e6cb%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M21%207h5v5%22%20fill%3D%22none%22%20stroke%3D%22%23b59aff%22%20stroke-width%3D%222.3%22%2F%3E%3C%2Fsvg%3E">
 <style>
 :root{
@@ -2532,7 +2543,7 @@ Object.assign(PT,{"Secure enclaves":"Enclaves seguros"});
 Object.assign(PT,{"Understand encryption. Know who can access your messages, prompts and files.":"Compreende a cifragem. Descobre quem pode aceder às tuas mensagens, pedidos e ficheiros."});
 
 Object.assign(PT,{'Dark':'Escuro','Paper':'Papel'});
-(()=>{const select=document.getElementById('themeSelect');select.value='paper';select.addEventListener('change',()=>{const theme=['dark','terminal'].includes(select.value)?select.value:'paper';document.documentElement.dataset.theme=theme;document.querySelector('meta[name=theme-color]').content=theme==='paper'?'#f7f4ec':theme==='terminal'?'#0b0f14':'#0e141a'});})();
+(()=>{const select=document.getElementById('themeSelect'),root=document.documentElement;select.value=['dark','paper','terminal'].includes(root.dataset.theme)?root.dataset.theme:'paper';select.addEventListener('change',()=>{const theme=['dark','paper','terminal'].includes(select.value)?select.value:'paper';root.dataset.theme=theme;document.querySelector('meta[name=theme-color]').content=theme==='paper'?'#f7f4ec':theme==='terminal'?'#0b0f14':'#0e141a';try{localStorage.setItem('roguecrypt.theme',theme)}catch(e){}});})();
 
 Object.assign(PT,{"Terminal":"Terminal"});
 Object.assign(PT,{"Threads direct messages lack verified end-to-end encryption; they are not protected from provider access by E2EE.":"As mensagens diretas do Threads não têm cifragem ponta a ponta. A Meta pode aceder ao conteúdo.","No verified E2EE for direct messages. The exact provider-visible metadata and fixed DM retention period are not established here.":"A Meta pode aceder ao conteúdo normal das mensagens e associá-las às contas. Não foi confirmado um prazo fixo de conservação das mensagens diretas."});
