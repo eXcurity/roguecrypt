@@ -1436,6 +1436,37 @@ html[data-reading=simple] .protoTable th:nth-child(3),html[data-reading=simple] 
 }
 }
 
+
+/* Mobile header controls: one balanced row, equal height; wrap only when necessary. */
+@media(max-width:720px){
+ header .headerControls,html[data-theme=terminal] header .headerControls{
+  position:static;display:grid;grid-template-columns:minmax(0,1.55fr) repeat(2,minmax(0,1fr));
+  align-items:stretch;gap:6px;width:100%;margin:0 0 14px;justify-content:stretch
+ }
+ header .headerControls #readingSwitch{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:2px;
+  width:100%;height:48px;padding:2px;min-width:0
+ }
+ header .headerControls #readingSwitch button,html[data-theme=terminal] header .headerControls #readingSwitch button{
+  width:100%;min-width:0;min-height:0;height:100%;padding:0 3px;
+  font-size:11.5px;line-height:1.2;text-align:center
+ }
+ header .headerControls #themeSelect,header .headerControls #language,
+ html[data-theme=terminal] header .headerControls #themeSelect,html[data-theme=terminal] header .headerControls #language{
+  width:100%;min-width:0;max-width:none;height:48px;padding:0 7px;
+  margin:0;float:none;text-align:left;font-size:12px;color:var(--mute);background-color:var(--bg2)
+ }
+ html[data-theme=paper] header .headerControls #themeSelect,html[data-theme=paper] header .headerControls #language{background-color:#f0ebe1;color:var(--mute)}
+}
+@media(max-width:360px){
+ header .headerControls,html[data-theme=terminal] header .headerControls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ header .headerControls #readingSwitch{grid-column:1/-1}
+}
+@media(max-width:450px){
+ html[lang=pt-PT] header .headerControls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[lang=pt-PT] header .headerControls #readingSwitch{grid-column:1/-1}
+}
+
 </style><!--
 Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
 
