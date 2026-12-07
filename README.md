@@ -6,14 +6,14 @@
 
 Most people aren't going to change messaging apps just to have a conversation with their family. There are already plenty of websites telling you which apps to install. I wanted somewhere you could look up the ones you actually use and find out how private they are.
 
-That's why I started roguecrypt. It's about digital privacy and encryption in everyday life.
+That's why I started roguecrypt.
 
 ### What's on the site?
 
 - **Messages and calls:** WhatsApp, Signal, Telegram, Discord and others.
 - **AI:** ChatGPT, Claude, Gemini, Brave Leo and more. Who can see what you send? How long is it kept?
-- **Email and cloud storage:** who holds the encryption keys?
-- Interactive diagrams and explanations in everyday language, with technical details if you're curious.
+- **Email and cloud storage:** who can open your messages and files?
+- **Interactive diagrams:** explanations in everyday language, with technical details if you're curious.
 
 Messaging apps get separate S–F grades for message encryption and metadata. S means unusually strong documented protection; F means weak or outdated protection. Call and backup protection are shown separately. You can check the full grading criteria and sources on the site.
 
