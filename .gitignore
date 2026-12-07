@@ -1,0 +1,5 @@
+*.bak
+AGENTS.md
+CHANGELOG.md
+.vercel/
+.env*
