@@ -1,0 +1,922 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>roguecrypt — Versão de texto</title><style>*{box-sizing:border-box}html{color-scheme:light dark}body{max-width:850px;margin:auto;padding:28px 20px 60px;font:16px/1.65 system-ui,sans-serif;background:#f5f2e9;color:#252b2b}a{color:#146d67;text-underline-offset:3px}h1{font-size:2.2rem;letter-spacing:-.06em;margin-bottom:0}h2{border-bottom:1px solid #a8b7b3;padding-bottom:.4rem;margin-top:2.6rem}h3{font-size:1.1rem}nav ul{columns:2;list-style:none;padding:0}details{border:1px solid #b7c3bb;padding:.6rem .9rem;margin:.65rem 0;background:#fff8;border-radius:4px}summary{cursor:pointer;font-weight:650}summary:focus-visible,a:focus-visible{outline:3px solid #137d73;outline-offset:4px}dt{font-weight:bold;margin-top:.75rem}dd{margin-left:0}table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}td,th{border:1px solid #9aaea6;padding:.45rem;text-align:left}small{color:#55615c}ul{padding-left:1.5rem}p{margin:.4rem 0 1rem}@media(prefers-color-scheme:dark){body{background:#111b21;color:#e3eae5}a{color:#83d8c5}details{background:#18282d;border-color:#485b5c}small{color:#a7bcaf}}@media(max-width:500px){nav ul{columns:1}}</style></head><body><header><h1>roguecrypt</h1><p>Versão de texto · Sem scripts nem recursos externos</p><p><a href="index.html">Site interativo</a> · <a href="read.html">English</a></p></header><nav aria-label="Índice"><ul><li><a href="#learn">O que é a cifragem?</a></li><li><a href="#threat">Nível de ameaça</a></li>
+<li><a href="#messengers">Mensagens e chamadas</a></li>
+<li><a href="#email">Correio eletrónico</a></li>
+<li><a href="#ai">Assistentes de IA</a></li>
+<li><a href="#agent">Agentes de IA</a></li>
+<li><a href="#integration">IA noutras aplicações</a></li>
+<li><a href="#cloud">Armazenamento na nuvem</a></li>
+<li><a href="#call">Serviços de chamadas</a></li>
+<li><a href="#game">Conversas em jogos</a></li>
+<li><a href="#history">História</a></li><li><a href="#grading">Como é avaliado</a></li></ul></nav><main>
+<section id="learn"><div>
+    <div><div><h2>O que é a cifragem?</h2><p>A cifragem torna a informação ilegível para quem não tem a chave correta. A diferença importante é quem detém essa chave.</p></div></div><p><strong>A privacidade não é uma questão de ter algo a esconder.</strong> <span>É uma questão de escolher quem pode ver a tua informação.</span></p><section><div><article><div><h3>Em trânsito</h3><p>Protege os dados durante a transmissão. O serviço pode continuar a lê-los.</p><small>Exemplo: HTTPS nos sites.</small></div></article><article><div><h3>Em repouso</h3><p>Protege os dados armazenados. Quem detém a chave pode decifrá-los.</p><small>Exemplo: armazenamento normal do Google Drive, em que a Google gere as chaves.</small></div></article><article><div><h3>Ponta a ponta (E2EE)</h3><p>Apenas os dispositivos que comunicam conseguem decifrar o conteúdo.</p><small>Exemplo: mensagens no Signal.</small></div></article></div><div><p><b>Chaves e identidade:</b> Uma chave pública pode ser partilhada; a tua chave privada fica em segredo. Compara os números de segurança ou códigos QR com o teu contacto para detetar uma eventual troca de chaves por terceiros.</p></div></section>
+    
+<section><div><h3>Explora mais</h3></div><div><h3>O que a cifragem não esconde</h3><h3>Cifragem em trânsito</h3><h3>Cifragem mais forte</h3><h3>Comparar protocolos</h3><h3>Conversas de grupo</h3><h3>Proteção de metadados</h3></div><div><section><h3>O que a cifragem ponta a ponta não esconde</h3>
+        <ul><li><b>Metadados</b>— com quem falas, quando, com que frequência e a partir de que endereço IP.</li>
+        <li><b>O teu dispositivo</b>malware, spyware ou alguém segurando teu telemóvel desbloqueado vê tudo.</li>
+        <li><b>Cópias de segurança</b>: o backup padrão do iCloud cifra dados usando chaves que a Apple mantém. Com a Proteção de Dados Avançada, apenas dispositivos confiáveis mantêm as chaves de backup. <a href="https://support.apple.com/en-us/102651">Apple backup security</a></li>
+        <li><b>A outra pessoa</b>: capturas de ecrã, encaminhamentos ou uma mensagem relatada enviada aos moderadores.</li>
+        <li><b>Pré-visualizações de ligações e extensões</b>: alguns aplicações obtêm visualizações de um servidor, vazando o URL.</li></ul></section><section><h3>Cifragem em trânsito</h3><p>O TLS protege a ligação entre o teu dispositivo e um site ou serviço. O SSL é o seu antecessor obsoleto. HTTPS é HTTP sobre TLS.</p><div><div><b>O teu dispositivo</b><small>Dados legíveis</small></div><div><b>HTTPS / TLS</b><span>Cifrado em trânsito</span><i></i></div><div><b>Site / serviço</b><small>Pode ler os teus dados</small></div></div><p>Uma ligação cifrada ajuda a impedir terceiros de ler ou alterar o tráfego. Não oculta os teus dados do próprio serviço.</p><h4>Protocolos seguros e inseguros</h4><table><thead><tr><th scope="col">Utilização</th><th scope="col">Cifrado</th><th scope="col">Não cifrado</th></tr></thead><tbody><tr><th scope="row">Proteção da ligação</th><td>TLS</td><td>Ligação sem cifragem</td></tr><tr><th scope="row">Navegação na Web</th><td>HTTPS</td><td>HTTP</td></tr><tr><th scope="row">Acesso remoto</th><td>SSH</td><td>Telnet</td></tr><tr><th scope="row">Transferência de ficheiros</th><td>SFTP</td><td>FTP</td></tr></tbody></table><p>HTTPS usa TLS; SFTP usa SSH. HTTP, Telnet e FTP simples não cifram a ligação por si próprios.</p><h4>Versões de SSL e TLS</h4><table><thead><tr><th scope="col">Protocolo</th><th scope="col">Estado</th></tr></thead><tbody><tr><th scope="row">SSL 2.0 / 3.0</th><td>Obsoleto</td></tr><tr><th scope="row">TLS 1.0 / 1.1</th><td>Descontinuado</td></tr><tr><th scope="row">TLS 1.2</th><td>Seguro quando configurado corretamente</td></tr><tr><th scope="row">TLS 1.3</th><td>Preferível</td></tr></tbody></table><p><a href="https://www.rfc-editor.org/rfc/rfc9325.html">IETF RFC 9325</a> · <a href="https://www.rfc-editor.org/rfc/rfc8996.html">IETF RFC 8996</a> · <a href="https://www.rfc-editor.org/rfc/rfc9110.html">HTTP</a> · <a href="https://www.rfc-editor.org/rfc/rfc4251.html">SSH</a> · <a href="https://man.openbsd.org/sftp">SFTP</a> · <a href="https://www.rfc-editor.org/rfc/rfc2577.html">FTP</a> · <a href="https://www.rfc-editor.org/rfc/rfc4248.html">Telnet</a></p></section><section><h3>O que a cifragem mais forte acrescenta</h3>
+        <ul><li><b>Sigilo futuro</b>As chaves mudam constantemente, então roubar a chave de hoje não desbloqueia as mensagens de ontem.</li>
+        <li><b>Segurança após comprometimento</b>: uma sessão pode recuperar quando o atacante perde o acesso e os dispositivos se misturam em novos segredos. Não há contagem de mensagens fixa. <a href="https://signal.org/docs/specifications/doubleratchet/">Signal Double Ratchet</a></li>
+        <li><b>Segurança pós-quântica (PQ)</b>: adiciona uma troca de chaves resistente ao quantum (por exemplo, ML-KEM, derivado de Kyber) contra "colhe agora, descifrar mais tarde": gravando o tráfego hoje para quebrá-lo com um futuro computador quântico.</li>
+        <li><b>Negação plausível</b>As mensagens são autenticadas para o destinatário, mas não podem provar a um terceiro que as escreveu.</li>
+        <li><b>Auditorias e verificação formal</b>Revisão independente ou uma prova verificada por máquina de que o código faz o que o projeto diz.</li></ul></section><section><h3>Como as aplicações protegem as tuas mensagens</h3><p>Um protocolo é a receita que uma aplicação usa para cifrar mensagens. Não precisas de decorar os nomes — o que interessa é aquilo que protegem.</p><div><div><b>Mensagens anteriores</b><p>Sigilo futuro: se alguém roubar a chave de cifragem de hoje, as mensagens anteriores devem continuar protegidas.</p></div><div><b>Proteção quântica</b><p>Proteção pós-quântica: ajuda a proteger mensagens gravadas hoje contra futuros computadores quânticos.</p></div></div><p>Uma aplicação pode suportar estas proteções sem as usar em todas as conversas ou cópias de segurança.</p><table><thead><tr><th scope="col">Utilizado por</th><th scope="col">Protocolo</th><th scope="col">Sigilo futuro</th><th scope="col">Proteção pós-quântica</th></tr></thead><tbody><tr><td><strong>Signal · WhatsApp · Messenger · Google Messages</strong></td><td><strong>Signal Protocol</strong><span>Usa chaves de mensagem que mudam, em vez de depender de uma chave permanente. O Signal acrescenta proteção resistente a ataques quânticos.</span><a href="https://signal.org/docs/specifications/doubleratchet/">Detalhes técnicos</a></td><td><span>Sigilo futuro</span><span>Sim</span></td><td><span>Proteção pós-quântica</span><span>Confirmado no Signal</span></td></tr>
+<tr><td><strong>iMessage</strong></td><td><strong>Apple PQ3</strong><span>O sistema da Apple altera as chaves e acrescenta proteção contra futuros ataques quânticos.</span><a href="https://security.apple.com/blog/imessage-pq3/">Detalhes técnicos</a></td><td><span>Sigilo futuro</span><span>Sim</span></td><td><span>Proteção pós-quântica</span><span>Sim</span></td></tr>
+<tr><td><strong>Telegram</strong></td><td><strong>MTProto 2.0</strong><span>Só as conversas secretas individuais mantêm as chaves das mensagens de texto fora dos servidores do Telegram. As conversas normais na nuvem são diferentes.</span><a href="https://core.telegram.org/api/end-to-end">Detalhes técnicos</a></td><td><span>Sigilo futuro</span><span>Só conversas secretas</span></td><td><span>Proteção pós-quântica</span><span>Não</span></td></tr>
+<tr><td><strong>Wire · Discord calls · RCS</strong></td><td><strong>Messaging Layer Security (MLS)</strong><span>Concebido para permitir que os grupos atualizem as chaves de cifragem de forma eficiente quando entram ou saem pessoas. A proteção depende da aplicação e da funcionalidade.</span><a href="https://www.rfc-editor.org/rfc/rfc9420.html">Detalhes técnicos</a></td><td><span>Sigilo futuro</span><span>Sim</span></td><td><span>Proteção pós-quântica</span><span>Depende da configuração</span></td></tr>
+<tr><td><strong>Element / Matrix</strong></td><td><strong>Olm / Megolm</strong><span>O Olm protege mensagens entre dispositivos. O Megolm trata das conversas de grupo, com proteção mais limitada se uma chave de grupo for roubada.</span><a href="https://spec.matrix.org/latest/olm-megolm/">Detalhes técnicos</a></td><td><span>Sigilo futuro</span><span>Parcial</span></td><td><span>Proteção pós-quântica</span><span>Não</span></td></tr>
+<tr><td><strong>Threema</strong></td><td><strong>Ibex</strong><span>Altera as chaves de cifragem; o sigilo futuro não está disponível na configuração multidispositivo referida.</span></td><td><span>Sigilo futuro</span><span>Desativado com vários dispositivos</span></td><td><span>Proteção pós-quântica</span><span>Não</span></td></tr>
+<tr><td><strong>SimpleX</strong></td><td><strong>SMP + post-quantum double ratchet</strong><span>Altera as chaves das mensagens e inclui uma troca de chaves resistente a ataques quânticos.</span></td><td><span>Sigilo futuro</span><span>Sim</span></td><td><span>Proteção pós-quântica</span><span>Sim</span></td></tr>
+<tr><td><strong>Session</strong></td><td><strong>Protocolo de sessão</strong><span>Usa encaminhamento em cebola para ajudar a ocultar os percursos de comunicação, mas o protocolo lançado não tem sigilo futuro.</span></td><td><span>Sigilo futuro</span><span>Não</span></td><td><span>Proteção pós-quântica</span><span>Não</span></td></tr>
+<tr><td><strong>LINE</strong></td><td><strong>Letter Sealing v2</strong><span>Sistema de cifragem próprio da LINE; a proteção das mensagens anteriores é limitada.</span></td><td><span>Sigilo futuro</span><span>Parcial</span></td><td><span>Proteção pós-quântica</span><span>Não</span></td></tr>
+<tr><td><strong>IRC / XMPP</strong></td><td><strong>OTR / OMEMO</strong><span>Protocolos de cifragem adicionais, não algo que todas as conversas IRC ou XMPP utilizem automaticamente.</span></td><td><span>Sigilo futuro</span><span>Sim</span></td><td><span>Proteção pós-quântica</span><span>Não</span></td></tr>
+<tr><td><strong>Correio eletrónico</strong></td><td><strong>PGP</strong><span>Cifra o conteúdo do correio eletrónico através de chaves. As mensagens antigas não beneficiam de sigilo futuro.</span></td><td><span>Sigilo futuro</span><span>Não</span></td><td><span>Proteção pós-quântica</span><span>Versões recentes</span></td></tr></tbody></table></section><section><h3>O desafio dos grupos</h3>
+        <p>Numa conversa entre duas pessoas, as chaves evoluem entre dois dispositivos. Num grupo, os dispositivos de todos os membros têm de chegar a acordo sobre as chaves. <b>Chaves de remetente</b> (WhatsApp, Grupos de Signal, Megolm) são rápidos, mas cicatrizam lentamente após um compromisso. <b>MLS</b> usa uma árvore de chaves para que um grupo de 10.000 pessoas possa girar chaves de forma eficiente, com sigilo para frente e segurança pós-compromisso para todos.</p>
+        <p>É por isso que alguns aplicações cifram conversas 1:1, mas não grupos (o Telegram nunca cifra grupos; os Messengers são opt-in).</p></section><section><h3>Técnicas de proteção de metadados</h3>
+        <ul><li><b>Remetente oculto</b> (Signal): o servidor entrega uma mensagem sem saber quem a enviou.</li>
+        <li><b>Sem identificadores de utilizador</b> (SimpleX): cada contacto recebe filas unidirecionais separadas, portanto, não há conta para vincular conversas.</li>
+        <li><b>Encaminhamento em cebola</b> (Sessão, Briar via Tor): solicitações saltam através de vários nós, nenhum dos quais vê ambas as extremidades.</li>
+        <li><b>Ponto a ponto</b> (Briar): nenhum servidor central, então nada central para intimar.</li>
+        <li><b>Federação</b> (Matrix, IRC, e-mail): nenhuma empresa, mas cada servidor na conversa vê metadados.</li></ul></section></div></section>
+    
+  </div>
+  <p>O simulador de mensagens está disponível na versão interativa. Sem cifragem ponta a ponta, um servidor pode decifrar a tua mensagem. Com cifragem ponta a ponta, só os destinatários previstos detêm as chaves; os metadados podem continuar visíveis.</p></section>
+<section id="threat"><section><div><div><h2>Nível de ameaça</h2></div></div><section><div><h3>De quanta proteção precisas?</h3><p>Pensa no que pode correr mal, na probabilidade de acontecer e na gravidade das consequências.</p></div><div></div><div><section><h4>Baixo risco de ser alvo</h4><div><div><small>Situação típica</small><p>Mensagens casuais, perguntas quotidianas à IA e ficheiros comuns. Não há uma pessoa ou grupo conhecido a visar-te.</p></div><div><small>O que vale a pena</small><p>Prefere a proteção que funciona por predefinição. Mantém os teus dispositivos e contas seguros e usa cópias de segurança cifradas quando disponíveis.</p></div><div><small>Compromisso com a conveniência</small><p>Se o WhatsApp funciona para o teu grupo, pode não valer a pena mudar toda a gente de aplicação. Continua a recolher metadados; ativa as cópias de segurança com cifragem ponta a ponta se usares a nuvem.</p></div></div><div><h5>Exemplos de aplicações e serviços</h5><div><div><small>Mensagens</small><p>WhatsApp ou iMessage para conversas do dia a dia (o iMessage tem E2EE entre dispositivos Apple).</p></div><div><small>IA</small><p>ChatGPT ou Claude para pedidos não sensíveis.</p></div><div><small>Nuvem</small><p>Google Drive ou OneDrive para ficheiros comuns.</p></div></div></div></section><section><h4>Consequências mais graves</h4><div><div><small>Situação típica</small><p>Dados médicos ou financeiros, advogados a proteger comunicações com clientes, profissionais de saúde a proteger informação clínica e empresas a tratar documentos confidenciais.</p></div><div><small>O que vale a pena</small><p>Usa cifragem ponta a ponta para conversas e ficheiros sensíveis. Verifica as cópias de segurança e evita enviar conteúdo sensível a fornecedores que o conseguem ler.</p></div><div><small>Compromisso com a conveniência</small><p>Podes precisar de outra aplicação, menos integrações ou uma chave de recuperação. Usa proteção adicional nos dados que a justificam.</p></div></div><div><h5>Exemplos de aplicações e serviços</h5><div><div><small>Mensagens</small><p>Signal ou WhatsApp com cópias de segurança cifradas.</p></div><div><small>IA</small><p>Confer para processamento privado na nuvem; IA offline para pedidos mais sensíveis.</p></div><div><small>Nuvem</small><p>Proton Drive ou iCloud Drive com Proteção de dados avançada, quando disponível.</p></div></div></div></section><section><h4>Risco credível de ser alvo</h4><div><div><small>Situação típica</small><p>Jornalistas a proteger fontes confidenciais, defensores dos direitos humanos sujeitos a vigilância, pessoas vítimas de perseguição ou assédio e outras pessoas expostas a uma ameaça credível.</p></div><div><small>O que vale a pena</small><p>Considera quem pode aceder ao teu dispositivo, contas, conteúdo e metadados. Procura aconselhamento de segurança adaptado à tua situação.</p></div><div><small>Compromisso com a conveniência</small><p>Proteções adicionais podem custar tempo, funcionalidades, facilidade de recuperação ou a capacidade de comunicar com todos. Nenhuma aplicação elimina o risco por si só.</p></div></div><div><h5>Exemplos de aplicações e serviços</h5><div><div><small>Mensagens</small><p>Signal ou SimpleX, consoante os riscos associados à identidade e aos metadados.</p></div><div><small>IA</small><p>IA local offline (Ollama ou LM Studio), quando o próprio dispositivo é seguro.</p></div><div><small>Nuvem</small><p>Ficheiros cifrados offline; Proton Drive se o armazenamento na nuvem for adequado à ameaça.</p></div></div></div></section></div><p>O teu trabalho, por si só, não determina o teu risco. Começa pelas proteções que exigem pouco esforço e acrescenta outras quando as consequências o justificarem. <a href="https://ssd.eff.org/module/your-security-plan/">Planeamento de segurança (EFF)</a>.</p></section></section>
+  </section>
+<section id="messengers"><h2>Mensagens e chamadas</h2>
+<details id="app-signal"><summary>Signal — Cifragem S · Metadados A</summary><dl>
+<dt>Cifragem</dt><dd>PQXDH e Triple Ratchet; a DeepMind verificou propriedades de segurança específicas do código compilado da libsignal (nov. 2026), não da aplicação inteira.</dd>
+<dt>Metadados</dt><dd>O Sealed Sender oculta o remetente no envelope de entrega, mas os horários e os IP podem permitir correlações. Em março e novembro de 2026, o Signal só forneceu as datas de registo e de última ligação. Registo sem telefone opcional no Android beta (Signal Login, 2,99 USD).</dd>
+<dt>Proteção pós-quântica</dt><dd>PQXDH + SPQR</dd>
+<dt>Cópias de segurança</dt><dd>O Backup seguro é opcional. Armazene a chave de recuperação de 64 caracteres separadamente do teu telemóvel.</dd>
+<dt>Proteção da conta</dt><dd>Ativa o bloqueio de registo e guarda o PIN do Signal em segurança. O PIN não substitui a chave da cópia de segurança.</dd>
+<dt>Jurisdição</dt><dd>Os termos do Signal identificam os tribunais da Califórnia para disputas cobertas. Isso não estabelece um local de armazenamento de dados.</dd>
+<dt>Verificação</dt><dd>O DeepMind verificou as propriedades do código de protocolo compilado. Isso não certifica todas as partes do aplicação.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://signal.org/blog/sealed-sender/">Signal: Sealed Sender and traffic correlation</a></li>
+<li><a href="https://signal.org/blog/spqr">Signal: SPQR post-quantum ratchet</a></li>
+<li><a href="https://deepmind.google/blog/introducing-alphaproof-code">DeepMind: AlphaProof Code verifies libsignal (Nov 2026)</a></li>
+<li><a href="https://signal.org/bigbrother">Signal: subpoena responses (Mar + Nov 2026)</a></li>
+<li><a href="https://support.signal.org/hc/en-us/articles/11197884108826-Phone-Numberless-Registration-for-Android">Signal: register without a phone number</a></li>
+<li><a href="https://signal.org/blog/ice-forking">Signal: how encrypted calls work</a></li>
+<li><a href="https://signal.org/blog/how-to-build-encrypted-group-calls">Signal: encrypted group calls</a></li>
+<li><a href="https://google-deepmind.github.io/code-verification">DeepMind: exact verification scope</a></li>
+</ul></details>
+<details id="app-imessage"><summary>iMessage — Cifragem S · Metadados B</summary><dl>
+<dt>Cifragem</dt><dd>O PQ3 protege o iMessage entre dispositivos Apple compatíveis. SMS/MMS não tem E2EE; RCS cifrado depende de operadoras e dispositivos compatíveis. A Apple detém as chaves das cópias normais do iCloud; a Proteção de dados avançada acrescenta E2EE quando disponível. Atualmente, os utilizadores no Reino Unido que ainda não a tenham ativado não o podem fazer.</dd>
+<dt>Metadados</dt><dd>No Mac, a aplicação Mensagens aceita o e-mail da conta Apple. A verificação pode exigir telefone. A Apple afirma não guardar registos de comunicações do iMessage. As orientações dos EUA indicam até 25 dias para consultas de compatibilidade.</dd>
+<dt>Proteção pós-quântica</dt><dd>PQ3</dd>
+<dt>Cópias de segurança</dt><dd>Verifique o Backup do iCloud e a Proteção Avançada de Dados em conjunto. Um backup padrão pode incluir a chave Mensagens no iCloud.</dd>
+<dt>Proteção da conta</dt><dd>Analise dispositivos confiáveis e números de telefone para autenticação de dois fatores da Conta Apple.</dd>
+<dt>Jurisdição</dt><dd>O número de retenção de pesquisa citado vem das diretrizes legais da Apple nos EUA.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://support.apple.com/guide/iphone/imessage-overview-iph4e9799206/27/ios/27">Apple: iMessage, RCS and SMS/MMS</a></li>
+<li><a href="https://support.apple.com/en-us/108647">Apple: account creation and verification</a></li>
+<li><a href="https://support.apple.com/guide/messages/set-up-messages-ichte16154fb/mac">Apple: Messages on Mac</a></li>
+<li><a href="https://support.apple.com/en-us/102651">Apple: backup keys and Messages in iCloud</a></li>
+<li><a href="https://security.apple.com/blog/imessage-pq3">Apple: iMessage PQ3</a></li>
+<li><a href="https://support.apple.com/en-gb/122234">Apple: UK Advanced Data Protection availability</a></li>
+<li><a href="https://www.apple.com/legal/privacy/law-enforcement-guidelines-us.pdf">Apple: law enforcement guidelines (PDF)</a></li>
+</ul></details>
+<details id="app-simplex"><summary>SimpleX — Cifragem S · Metadados S</summary><dl>
+<dt>Cifragem</dt><dd>Ratchet pós-quântico; uma auditoria de 2026 identificou falhas na negociação inicial e outros problemas. Muitos foram corrigidos ou mitigados, mas alguns mantêm-se.</dd>
+<dt>Metadados</dt><dd>Sem identificadores de utilizador. Em 2025 houve 12 pedidos policiais e nenhum dado entregue.</dd>
+<dt>Auditoria</dt><dd>Trail of Bits revisou as aplicações e a infraestrutura de mensagens em 2026. SimpleX recomendou a versão 7.1.4 ou posterior após as correções.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://simplex.chat/blog/20261121-simplex-chat-security-audit-trail-of-bits-security-process.html">SimpleX: Trail of Bits audit (Nov 2026)</a></li>
+<li><a href="https://simplex.chat/transparency">SimpleX: transparency report</a></li>
+<li><a href="https://simplex.chat/docs/simplex.html">SimpleX: identifiers, relays and local storage</a></li>
+</ul></details>
+<details id="app-whatsapp"><summary>WhatsApp — Cifragem A · Metadados B</summary><dl>
+<dt>Cifragem</dt><dd>As mensagens e chamadas pessoais têm cifragem ponta a ponta.</dd>
+<dt>Metadados</dt><dd>O WhatsApp afirma não conservar registos de entrega de rotina. O envio dos contactos é opcional. Uma ordem válida pode obrigar ao registo de comunicações futuras.</dd>
+<dt>Chamadas</dt><dd>Cifrado ponta a ponta. As mensagens e chamadas pessoais têm cifragem ponta a ponta.</dd>
+<dt>Cópias de segurança</dt><dd>Verifique Chats  ·  Backup de conversas  ·  Backup cifrado ponta a ponta. Mantenha a palavra-passe original, palavra-passe ou chave de cifragem disponível para recuperação.</dd>
+<dt>Proteção da conta</dt><dd>Defina um PIN de verificação em duas etapas em Conta. Mantenha seu e-mail de recuperação atualizado.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://www.whatsapp.com/legal/privacy-policy-eea?lang=en_us">WhatsApp: EEA contact upload policy</a></li>
+<li><a href="https://faq.whatsapp.com/general/security-and-privacy/end-to-end-encryption">WhatsApp: about end-to-end encryption</a></li>
+<li><a href="https://faq.whatsapp.com/808280033839222">WhatsApp: law enforcement info</a></li>
+</ul></details>
+<details id="app-wire"><summary>Wire — Cifragem A · Metadados C</summary><dl>
+<dt>Cifragem</dt><dd>MLS ativo por predefinição, com sigilo futuro e proteção após comprometimento.</dd>
+<dt>Metadados</dt><dd>Os servidores guardam os participantes e dados dos dispositivos. Os registos podem durar 90 dias.</dd>
+<dt>Sigilo futuro</dt><dd>MLS</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://wire.com/en/blog/wire-mls-is-now-generally-available">Wire: MLS general availability</a></li>
+<li><a href="https://wire.com/en/privacy-policy">Wire: privacy policy</a></li>
+</ul></details>
+<details id="app-threema"><summary>Threema — Cifragem A · Metadados B</summary><dl>
+<dt>Cifragem</dt><dd>Sigilo futuro com Ibex, desativado ao usar vários dispositivos. A auditoria da Assured de outubro de 2026 não encontrou problemas graves ou críticos.</dd>
+<dt>Metadados</dt><dd>Dispensa telefone. O servidor vê quem escreve a quem, mas afirma não guardar registos.</dd>
+<dt>Sigilo futuro</dt><dd>Ibex · Desativado com vários dispositivos</dd>
+<dt>Auditoria</dt><dd>Assured não relatou problemas altos ou críticos na revisão móvel de outubro de 2026. Seu escopo não abrange todas as implantações.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://threema.com/assets/documents/threema-cryptography-whitepaper.pdf">Threema: cryptography whitepaper (PDF)</a></li>
+<li><a href="https://threema.com/en/blog/security-proof-ibex">Threema: Ibex security proof</a></li>
+<li><a href="https://threema.com/en/transparency-report">Threema: transparency report</a></li>
+<li><a href="https://threema.com/assets/documents/audits/2026-mobile-apps-audit-assured.pdf">Assured: Threema app audit (Oct 2026, PDF)</a></li>
+</ul></details>
+<details id="app-element-matrix"><summary>Element / Matrix — Cifragem A · Metadados C</summary><dl>
+<dt>Cifragem</dt><dd>O Element cifra as novas salas privadas por predefinição. Para novas mensagens diretas, o destinatário tem de ter enviado as chaves.</dd>
+<dt>Metadados</dt><dd>Os servidores participantes na sala podem ver membros, remetentes e horas mesmo quando o conteúdo é cifrado.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://web-docs.element.dev/e2ee.html">Element: E2EE by default</a></li>
+<li><a href="https://matrix.org/blog/2022/09/28/upgrade-now-to-address-encryption-vulns-in-matrix-sdks-and-clients/">Matrix: 2022 encryption vulnerabilities</a></li>
+<li><a href="https://element.io/blog/hiding-room-metadata-from-servers/">Element: metadata visible to homeservers</a></li>
+<li><a href="https://matrix.org/legal/privacy-notice">Matrix.org: server privacy policy</a></li>
+</ul></details>
+<details id="app-briar"><summary>Briar — Cifragem A · Metadados S</summary><dl>
+<dt>Cifragem</dt><dd>Ligações entre pares via Tor. Desde julho de 2026, só recebe atualizações de segurança essenciais e correções de erros.</dd>
+<dt>Metadados</dt><dd>Ligações entre pares via Tor. Os contactos ficam no telemóvel. A Mailbox opcional guarda metadados sem cifragem.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://briarproject.org/news/2026-maintenance-mode/">Briar: maintenance mode (Jul 2026)</a></li>
+<li><a href="https://briarproject.org/">Briar: home</a></li>
+</ul></details>
+<details id="app-messenger"><summary>Messenger — Cifragem B · Metadados C</summary><dl>
+<dt>Cifragem</dt><dd>A Meta está a ativar a E2EE por predefinição nas mensagens pessoais. Confirma nas definições de cada conversa.</dd>
+<dt>Metadados</dt><dd>A Meta guarda registos de mensagens e chamadas e endereços IP, mesmo em conversas com E2EE.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://engineering.fb.com/2023/12/06/security/building-end-to-end-security-for-messenger/">Meta: building E2EE for Messenger</a></li>
+<li><a href="https://www.meta.com/safety/communities/law/guidelines/">Meta: law enforcement guidelines</a></li>
+</ul></details>
+<details id="app-google-messages"><summary>Google Messages — Cifragem B · Metadados C</summary><dl>
+<dt>Cifragem</dt><dd>Protocolo Signal em conversas elegíveis do Google Messages; a cifragem RCS interoperável segue a norma MLS da GSMA e está a ser disponibilizada em iPhones compatíveis. SMS/MMS não tem cifragem ponta a ponta.</dd>
+<dt>Metadados</dt><dd>Os servidores RCS das operadoras e da Google podem ver alguns metadados operacionais mesmo quando as mensagens elegíveis têm cifragem ponta a ponta. Os detalhes variam por implementação.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://www.gstatic.com/messages/papers/messages_e2ee.pdf">Google: Messages E2EE paper (PDF)</a></li>
+<li><a href="https://support.google.com/messages/answer/10262381?hl=en">Google: RCS encryption requirements</a></li>
+<li><a href="https://support.apple.com/guide/iphone/imessage-overview-iph4e9799206/27/ios/27">Apple: iMessage and RCS encryption</a></li>
+<li><a href="https://www.gsma.com/newsroom/article/rcs-encryption-a-leap-towards-secure-and-interoperable-messaging">GSMA: interoperable RCS encryption standard (MLS)</a></li>
+<li><a href="https://blog.google/products-and-platforms/platforms/android/android-ios-end-to-end-encrypted-rcs-messaging">Google: iPhone/Android encryption rollout</a></li>
+</ul></details>
+<details id="app-viber"><summary>Viber — Cifragem B · Metadados C</summary><dl>
+<dt>Cifragem</dt><dd>As conversas privadas e de grupo usam E2EE. Ficam de fora as chamadas de grupo, comunidades e canais.</dd>
+<dt>Metadados</dt><dd>Guarda durante 24 meses os destinatários e horários das chamadas e mensagens.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://www.viber.com/app/uploads/viber-encryption-overview.pdf">Viber: encryption overview (PDF)</a></li>
+<li><a href="https://www.viber.com/en/terms/viber-privacy-policy/">Viber: privacy policy</a></li>
+</ul></details>
+<details id="app-session"><summary>Session — Cifragem B · Metadados A</summary><dl>
+<dt>Cifragem</dt><dd>Encaminhamento em cebola. As versões disponíveis ainda não têm sigilo futuro.</dd>
+<dt>Metadados</dt><dd>Dispensa telefone. As mensagens usam encaminhamento em cebola. As chamadas revelam o IP à outra pessoa e a um servidor STUN/TURN do Session.</dd>
+<dt>Chamadas</dt><dd>Chamadas entre pares. Seu parceiro de chamada e o serviço STUN/TURN recebem seu endereço IP.</dd>
+<dt>Sigilo futuro</dt><dd>Indisponível nas versões indicadas</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://docs.getsession.org/session-network/session-protocol/onion-requests-and-message-routing">Session docs: onion requests &amp; routing</a></li>
+<li><a href="https://getsession.org/blog/session-protocol-v2-update">Session: forward secrecy upgrade status</a></li>
+<li><a href="https://getsession.org/blog/session-development-update-pro-beta-protocol-v2">Session: V2 development and alpha plans</a></li>
+</ul></details>
+<details id="app-line"><summary>LINE — Cifragem B · Metadados C</summary><dl>
+<dt>Cifragem</dt><dd>O Letter Sealing está ativo por predefinição nos clientes e tipos de mensagens compatíveis; investigações identificaram ataques de repetição, falsificação e fugas em pré-visualizações e autocolantes.</dd>
+<dt>Metadados</dt><dd>A LINE pode divulgar horários de transmissão e endereços IP no âmbito de um processo legal aplicável.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://dl.acm.org/doi/10.1145/3779208.3805983">LINE-Break: cryptanalysis of Letter Sealing (ACM 2026)</a></li>
+<li><a href="https://www.lycorp.co.jp/en/privacy-security/line-encryption-whitepaper-ver2.2.pdf">LINE: encryption design and metadata</a></li>
+</ul></details>
+<details id="app-x-chat"><summary>X Chat — Cifragem C · Metadados C</summary><dl>
+<dt>Cifragem</dt><dd>Sem sigilo futuro. O X disponibiliza números de segurança para verificar as chaves.</dd>
+<dt>Metadados</dt><dd>O X trata metadados das conversas. Ao denunciares uma mensagem, partilhas o conteúdo e os metadados associados com o X.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://help.x.com/en/using-x/about-chat">X Help: about Chat</a></li>
+<li><a href="https://help.x.com/en/rules-and-policies/eecc-notice">X: EU electronic communications notice</a></li>
+</ul></details>
+<details id="app-telegram"><summary>Telegram — Cifragem C · Metadados D</summary><dl>
+<dt>Cifragem</dt><dd>As chamadas individuais e de grupo e as conversas secretas opcionais entre duas pessoas usam E2EE. O texto dos grupos fica na nuvem sem E2EE.</dd>
+<dt>Metadados</dt><dd>O Telegram guarda conversas na nuvem e contactos sincronizados. Pode divulgar endereços IP e números de telefone mediante ordens judiciais aplicáveis.</dd>
+<dt>Chamadas</dt><dd>Chamadas de grupo cifradas. Conversas de texto em grupo têm proteções diferentes.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://core.telegram.org/api/end-to-end/group-calls">Telegram: encrypted group calls</a></li>
+<li><a href="https://telegram.org/faq">Telegram FAQ: secret chats</a></li>
+<li><a href="https://telegram.org/privacy">Telegram: privacy policy</a></li>
+</ul></details>
+<details id="app-discord"><summary>Discord — Cifragem C · Metadados D</summary><dl>
+<dt>Cifragem</dt><dd>Chamadas com E2EE (DAVE/MLS auditado). Texto sem E2EE.</dd>
+<dt>Metadados</dt><dd>As mensagens de texto não têm cifragem ponta a ponta; o Discord diz que recolhe e guarda mensagens.</dd>
+<dt>Chamadas</dt><dd>Cifragem exceto nos canais de palco. Esta proteção abrange chamadas e fluxos de Go Live, não texto.</dd>
+<dt>Proteção da conta</dt><dd>Ative a autenticação multifator e mantenha os códigos de backup em algum lugar separado.</dd>
+<dt>Incidente</dt><dd>Em outubro de 2025, a Discord relatou um compromisso de suporte de terceiros que afetava alguns utilizadors que haviam contatado o suporte.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://discord.com/blog/every-voice-and-video-call-on-discord-is-now-end-to-end-encrypted">Discord: every call now E2EE (2026)</a></li>
+<li><a href="https://discord.com/blog/meet-dave-e2ee-for-audio-video">Discord: DAVE protocol</a></li>
+<li><a href="https://discord.com/privacy">Discord: message content and data handling</a></li>
+</ul></details>
+<details id="app-kakaotalk"><summary>KakaoTalk — Cifragem C · Metadados D</summary><dl>
+<dt>Cifragem</dt><dd>A Kakao documenta a E2EE nas conversas secretas opcionais.</dd>
+<dt>Metadados</dt><dd>A Kakao publica dados sobre pedidos de informação relativos às comunicações. O relatório não indica o prazo de conservação de cada registo.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://www.kakaocorp.com/page/detail/7652">Kakao: Secret Chat encryption</a></li>
+<li><a href="https://privacy.kakao.com/transparency">Kakao: transparency report</a></li>
+</ul></details>
+<details id="app-instagram"><summary>Instagram — Cifragem D · Metadados D</summary><dl>
+<dt>Cifragem</dt><dd>O Instagram deixou de disponibilizar E2EE em 08/05/2026.</dd>
+<dt>Metadados</dt><dd>Mensagens sem E2EE. A Meta pode divulgar os registos disponíveis mediante pedidos legais válidos.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://help.instagram.com/491565145294150">Instagram: end of encrypted messaging</a></li>
+<li><a href="https://www.meta.com/safety/communities/law/guidelines/">Meta: law enforcement guidelines</a></li>
+</ul></details>
+<details id="app-threads"><summary>Threads — Cifragem D · Metadados D</summary><dl>
+<dt>Cifragem</dt><dd>Não está confirmada a cifragem ponta a ponta das mensagens diretas do Threads; esta não as protege contra o acesso do fornecedor.</dd>
+<dt>Metadados</dt><dd>Não está confirmada a cifragem ponta a ponta das mensagens diretas. Os metadados exatos visíveis ao fornecedor e o prazo fixo de conservação não estão confirmados aqui.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://about.fb.com/news/2025/07/introducing-messaging-highlighted-perspectives-threads/">Meta: Threads messaging and group chats</a></li>
+<li><a href="https://www.theverge.com/news/695743/threads-dms-direct-messaging-launch">Meta spokesperson: no E2EE in Threads DMs (The Verge)</a></li>
+</ul></details>
+<details id="app-kik"><summary>Kik — Cifragem D · Metadados D</summary><dl>
+<dt>Cifragem</dt><dd>O Kik afirma que analisa texto e imagens nas mensagens.</dd>
+<dt>Metadados</dt><dd>Recolhe metadados das mensagens e endereços IP. Não foi possível confirmar um prazo fixo para os IP.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://kik.com/privacy-policy/">Kik privacy policy</a></li>
+</ul></details>
+<details id="app-snapchat"><summary>Snapchat — Cifragem D · Metadados D</summary><dl>
+<dt>Cifragem</dt><dd>Nota D provisória. As fontes não confirmam E2EE no texto. Por predefinição, as conversas normais não guardadas expiram 24 horas depois de todos as verem ou 31 dias após o envio, consoante o que ocorrer primeiro.</dd>
+<dt>Metadados</dt><dd>A Snap recolhe metadados de interações e conteúdo. Segundo a Snap, a maioria dos metadados de Snaps e conversas é eliminada após 30 dias; a conservação analítica mais longa pode envolver remoção de identificadores pessoais.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://help.snapchat.com/hc/en-gb/articles/7012334940948-When-does-Snapchat-delete-Snaps-and-Chats?lang=en-GB">Snapchat chat deletion rules</a></li>
+<li><a href="https://values.snap.com/privacy/privacy-policy">Snap privacy policy</a></li>
+<li><a href="https://help.snapchat.com/hc/en-us/articles/7012318664852-About-Snap-and-Chat-Metadata?enableDeviceSpecificMedia=ndmk7&amp;lang=en-GB">Snap: metadata retention (30 days for most records)</a></li>
+</ul></details>
+<details id="app-tiktok"><summary>TikTok — Cifragem D · Metadados D</summary><dl>
+<dt>Cifragem</dt><dd>As mensagens diretas são cifradas em trânsito e em repouso, sem E2EE.</dd>
+<dt>Metadados</dt><dd>O TikTok guarda mensagens diretas e pode divulgar dados mediante pedidos legais válidos. Não foi confirmado um prazo fixo de conservação.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://support.tiktok.com/en/using-tiktok/messaging-and-notifications/direct-message-settings">TikTok direct message security</a></li>
+<li><a href="https://www.tiktok.com/legal/page/global/law-enforcement/en">TikTok law enforcement guidelines</a></li>
+</ul></details>
+<details id="app-wechat"><summary>WeChat — Cifragem F · Metadados F</summary><dl>
+<dt>Cifragem</dt><dd>O Citizen Lab identificou ausência de cifragem ponta a ponta e falta generalizada de sigilo futuro nas versões analisadas do WeChat. O estado da versão atual não foi confirmado aqui de forma independente.</dd>
+<dt>Metadados</dt><dd>O Citizen Lab documentou conteúdo legível e análise de ficheiros e imagens para censura nas versões estudadas.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://citizenlab.ca/research/should-we-chat-too-security-analysis-of-wechats-mmtls-encryption-protocol/">Citizen Lab: WeChat MMTLS analysis (2024)</a></li>
+<li><a href="https://citizenlab.ca/research/should-we-chat-too-security-analysis-of-wechats-mmtls-encryption-protocol/should-we-chat-too-faq/">Citizen Lab: WeChat FAQ</a></li>
+<li><a href="https://citizenlab.ca/research/privacy-in-the-wechat-ecosystem-full-report">Citizen Lab: privacy in the WeChat ecosystem</a></li>
+</ul></details>
+<details id="app-irc"><summary>IRC — Cifragem F · Metadados D</summary><dl>
+<dt>Cifragem</dt><dd>O IRC normal não usa E2EE. O TLS protege a ligação ao servidor, que processa as mensagens.</dd>
+<dt>Metadados</dt><dd>A Libera.Chat afirma não registar as mensagens. Sem ocultação do endereço, outros utilizadores podem ver o teu IP e manter registos próprios.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://www.rfc-editor.org/info/rfc7194">RFC 7194: TLS only covers client to server</a></li>
+<li><a href="https://libera.chat/privacy">Libera.Chat: privacy policy</a></li>
+<li><a href="https://libera.chat/guides/cloaks">Libera.Chat: cloaks and IP exposure</a></li>
+<li><a href="https://libera.chat/guides/connect">Libera.Chat: plaintext ports still open</a></li>
+</ul></details>
+<details id="app-sms"><summary>SMS — Cifragem F · Metadados F</summary><dl>
+<dt>Cifragem</dt><dd>Sem cifragem ponta a ponta. As operadoras podem ler os SMS e falhas nas redes móveis antigas (SS7) podem permitir a sua interceção.</dd>
+<dt>Metadados</dt><dd>As operadoras podem aceder a mensagens. A AT&amp;T indica números e horas nos registos de utilização. Não foi confirmado aqui um prazo de conservação comum às operadoras.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://support.apple.com/en-us/104972">Apple on SMS security</a></li>
+<li><a href="https://pages.nist.gov/mobile-threat-catalogue/cellular-threats/CEL-37.html">NIST: interception through SS7</a></li>
+<li><a href="https://www.att.com/support/article-modal/my-account/KM1048294/">AT&amp;T wireless usage logs</a></li>
+</ul></details>
+<details id="app-olvid"><summary>Olvid — Cifragem A · Metadados A</summary><dl>
+<dt>Cifragem</dt><dd>Mensagens e anexos com cifragem ponta a ponta.</dd>
+<dt>Metadados</dt><dd>O Olvid cifra os metadados e não pede telefone nem e-mail, mas o servidor continua a encaminhar cada mensagem pela chave pública do destinatário em claro e vê o IP de quem envia. Uma análise formal de 2026 contesta parte das suas alegações de anonimato.</dd>
+<dt>Jurisdição</dt><dd>A Olvid está estabelecida em França. A política de privacidade distingue os metadados de mensagens dos dados técnicos de ligação.</dd>
+<dt>Garantias</dt><dd>Olvid lista as certificações ANSSI para versões avaliadas. Verifique a versão e o escopo antes de confiar em uma certificação.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://olvid.io/privacy/">Olvid privacy policy</a></li>
+<li><a href="https://www.olvid.io/technology/en">Olvid cryptography and certification</a></li>
+<li><a href="https://olvid.io/faq/news-questions">Olvid: how routing works (recipient key in clear)</a></li>
+<li><a href="https://eprint.iacr.org/2026/1622">IACR 2026: formal security analysis of Olvid</a></li>
+</ul></details>
+<details id="app-delta-chat"><summary>Delta Chat — Cifragem B · Metadados B</summary><dl>
+<dt>Cifragem</dt><dd>Os novos perfis chatmail usam cifragem ponta a ponta. O sigilo futuro e o envio pós-quântico ativo ainda não estão confirmados nas versões disponíveis; está previsto o Autocrypt v2. Configurações de e-mail clássicas podem enviar correio não cifrado.</dd>
+<dt>Metadados</dt><dd>Os servidores chatmail veem endereços aleatórios, tamanho da mensagem, data aleatória e endereços IP de ligação. As chamadas diretas podem revelar os IP dos participantes.</dd>
+<dt>Auditoria</dt><dd>A análise SecureJoin 2024 diz respeito ao estabelecimento de contactos. Não certifica todos os provedores de e-mail ou definições.</dd>
+<dt>Exposição na rede</dt><dd>Os relés padrão e as contas de e-mail clássicas têm propriedades de privacidade diferentes. Verifique qual perfil você usa.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://delta.chat/en/help">Delta Chat FAQ</a></li>
+<li><a href="https://delta.chat/gdpr">Delta Chat data flows</a></li>
+<li><a href="https://delta.chat/en/2024-03-25-crypto-analysis-securejoin">SecureJoin analysis</a></li>
+<li><a href="https://delta.chat/en/2026-11-07-pin-messages-and-multi-relay-onboarding">Delta Chat: current protocol development</a></li>
+</ul></details>
+<details id="app-jami"><summary>Jami — Cifragem A · Metadados C</summary><dl>
+<dt>Cifragem</dt><dd>O Jami cifra as comunicações entre pares. A nota aplica-se às contas Jami e exclui contas SIP independentes.</dd>
+<dt>Metadados</dt><dd>Dispensa telefone e e-mail. As ligações diretas podem revelar o IP aos outros participantes.</dd>
+<dt>Proteção da conta</dt><dd>Uma palavra-passe local protege o ficheiro da conta. Conexões diretas podem expor teu IP público.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://docs.jami.net/en_US/user/faq.html">Jami security and account FAQ</a></li>
+<li><a href="https://docs.jami.net/en_US/user/introduction.html">Jami introduction</a></li>
+</ul></details>
+<details id="app-microsoft-teams"><summary>Microsoft Teams — Cifragem C · Metadados D</summary><dl>
+<dt>Cifragem</dt><dd>As conversas do Teams usam cifragem gerida pelo serviço. A cifragem ponta a ponta é opcional nas chamadas individuais elegíveis; as reuniões com esta proteção exigem Teams Premium e configuração pelo organizador.</dd>
+<dt>Metadados</dt><dd>O pessoal autorizado pode pesquisar conversas de trabalho conservadas através do eDiscovery. As políticas da organização são relevantes.</dd>
+<dt>Chamadas</dt><dd>Depende da política. Verifique a disponibilidade do E2EE para a reunião ou uma chamada individual. O Chat usa um sistema separado.</dd>
+<dt>Proteção da conta</dt><dd>Revise os métodos de login em suas informações de segurança da conta de trabalho. As opções disponíveis dependem da política da organização.</dd>
+<dt>Conservação</dt><dd>As pesquisas autorizadas de descoberta eletrônica podem incluir mensagens de conversas do Teams. Uma configuração de chamada não altera a retenção de texto.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://learn.microsoft.com/en-us/microsoftteams/teams-encryption">Teams encryption by feature</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoftteams/teams-end-to-end-encryption">Teams E2EE settings</a></li>
+<li><a href="https://learn.microsoft.com/en-us/purview/edisc-search-teams-data">Teams eDiscovery</a></li>
+<li><a href="https://support.microsoft.com/en-us/accounts-billing/work-school/set-up-security-info-from-a-sign-in-page">Microsoft sign-in security</a></li>
+</ul></details>
+<details id="app-zoom"><summary>Zoom — Cifragem C · Metadados D</summary><dl>
+<dt>Cifragem</dt><dd>O Team Chat usa TLS e cifragem na nuvem por predefinição. A cifragem avançada das conversas e a E2EE das reuniões são opções independentes.</dd>
+<dt>Metadados</dt><dd>O Zoom trata dados de ligação. Mesmo com cifragem avançada, os nomes, detalhes dos ficheiros e horários ficam fora do conteúdo cifrado.</dd>
+<dt>Chamadas</dt><dd>Cifragem ponta a ponta opcional nas reuniões. O anfitrião pode ativar E2EE nas reuniões. Procura o escudo verde com cadeado, não com um visto. Participantes no navegador ou por telefone/SIP não podem entrar em reuniões E2EE. Verifica as definições do Team Chat em separado.</dd>
+<dt>Boletim de segurança</dt><dd>ZSB-26024 cobre um problema de escalonamento de privilégios do cliente do Windows. Verifique as versões e atualizações afetadas do fornecedor.</dd>
+<dt>Histórico na nuvem</dt><dd>Verifique a cifragem avançada do conversas independentemente da configuração da reunião. Os metadados podem permanecer visíveis em ambos os casos.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0065662">Zoom advanced chat encryption</a></li>
+<li><a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0065408">Zoom meeting encryption</a></li>
+<li><a href="https://www.zoom.com/en/trust/privacy/privacy-statement">Zoom privacy statement</a></li>
+<li><a href="https://www.zoom.com/en/trust/security-bulletin/zsb-26024">Zoom security bulletin ZSB-26024</a></li>
+</ul></details>
+<details id="app-slack"><summary>Slack — Cifragem D · Metadados D</summary><dl>
+<dt>Cifragem</dt><dd>O Slack cifra os dados em trânsito e em repouso. Alguns proprietários de espaços de trabalho podem pedir a exportação de mensagens privadas.</dd>
+<dt>Metadados</dt><dd>A conservação e a exportação dependem do plano e das regras do espaço de trabalho. O Slack trata endereços IP e dados de atividade.</dd>
+<dt>Proteção da conta</dt><dd>Use uma aplicação autenticador para autenticação de dois fatores. Os proprietários do espaço de trabalho podem restringir os métodos permitidos.</dd>
+<dt>Conservação</dt><dd>Pergunte ao proprietário do workspace sobre retenção e exportações aprovadas antes de partilhar informações confidenciais.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://slack.com/trust/security">Slack security</a></li>
+<li><a href="https://slack.com/help/articles/201658943-Export-your-workspace-data">Slack workspace exports</a></li>
+<li><a href="https://slack.com/help/articles/203457187-Customize-data-retention-in-Slack">Slack retention settings</a></li>
+<li><a href="https://slack.com/trust/privacy/privacy-policy">Slack privacy policy</a></li>
+<li><a href="https://slack.com/help/articles/204509068-Set-up-two-factor-authentication">Slack two-factor authentication</a></li>
+</ul></details>
+</section>
+<section id="email"><h2>Correio eletrónico</h2>
+<details id="app-email-proton"><summary>Proton Mail</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>As mensagens e os anexos têm cifragem ponta a ponta entre utilizadores Proton. Os assuntos e os endereços não.</dd>
+<dt>Armazenamento e conservação</dt><dd>A Proton cifra o corpo das mensagens e os anexos armazenados de forma a não poder decifrá-los com as suas próprias chaves de servidor. Uma mensagem externa normal pode ser legível antes do armazenamento; o remetente pode também manter uma cópia legível.</dd>
+<dt>Dentro do serviço</dt><dd>Cifragem ponta a ponta automática do corpo das mensagens e dos anexos.</dd>
+<dt>Para outros fornecedores</dt><dd>O correio normal é legível pelo fornecedor do destinatário; a proteção por palavra-passe ou PGP altera isso.</dd>
+<dt>Quem detém as chaves da caixa de correio?</dt><dd>Deténs as chaves do corpo das mensagens e dos anexos armazenados. A Proton pode aceder ao correio externo normal durante a entrega.</dd>
+<dt>Como funciona</dt><dd>A Proton usa OpenPGP. As mensagens e os anexos entre contas Proton têm cifragem ponta a ponta automática. Os assuntos e os endereços do remetente e destinatário não têm essa proteção. As chaves pós-quânticas opcionais estão a ser disponibilizadas e aplicam-se ao correio cifrado futuro, não à caixa existente.</dd>
+<dt>Enviar para fora do serviço</dt><dd>Um e-mail normal para o Gmail é legível pela Google. Usa uma mensagem protegida por palavra-passe (partilhada separadamente) ou troca chaves PGP compatíveis para obter proteção ponta a ponta.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://proton.me/support/what-is-encrypted-within-protonmail">What Proton Mail encrypts</a></li>
+<li><a href="https://proton.me/support/how-to-use-pgp">Using PGP</a></li>
+<li><a href="https://proton.me/mail/privacy-policy">Proton Mail privacy policy</a></li>
+<li><a href="https://proton.me/support/mail-post-quantum-protection">Post-quantum protection</a></li>
+</ul></details>
+<details id="app-email-tuta"><summary>Tuta</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Cifra assuntos, mensagens e anexos entre utilizadores Tuta, com proteção pós-quântica.</dd>
+<dt>Armazenamento e conservação</dt><dd>O conteúdo da caixa de correio é cifrado com chaves controladas pelo utilizador. O correio externo normal é cifrado após chegar à Tuta, pelo que o fornecedor pode tratá-lo antes do armazenamento. A pesquisa usa um índice cifrado local; a Tuta não disponibiliza IMAP.</dd>
+<dt>Dentro do serviço</dt><dd>Cifragem ponta a ponta automática, incluindo assuntos.</dd>
+<dt>Para outros fornecedores</dt><dd>Usa uma palavra-passe partilhada para mensagens cifradas para destinatários externos.</dd>
+<dt>Quem detém as chaves da caixa de correio?</dt><dd>Controlas as chaves do conteúdo da caixa de correio; os endereços e as datas continuam visíveis.</dd>
+<dt>Como funciona</dt><dd>O TutaCrypt combina criptografia clássica e pós-quântica. Entre contas Tuta, o corpo, os assuntos, os anexos e os nomes apresentados têm cifragem ponta a ponta. Os endereços e as datas continuam visíveis para a entrega. A Tuta não suporta PGP.</dd>
+<dt>Enviar para fora do serviço</dt><dd>Para alguém no Gmail ou Outlook, escolhe uma mensagem protegida por palavra-passe. A pessoa recebe uma notificação e abre a mensagem cifrada no portal da Tuta. Partilha a palavra-passe separadamente; o correio externo normal não tem cifragem ponta a ponta.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://tuta.com/encryption">Tuta encryption explained</a></li>
+<li><a href="https://tuta.com/security">Tuta security and protocol</a></li>
+<li><a href="https://tuta.com/support/security">Tuta support: security</a></li>
+</ul></details>
+<details id="app-email-gmail"><summary>Gmail</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A Google detém as chaves, mesmo entre contas Gmail. O Modo confidencial não oferece cifragem ponta a ponta.</dd>
+<dt>Armazenamento e conservação</dt><dd>A Google gere a cifragem do Gmail pessoal, permitindo funcionalidades no servidor, como pesquisa e respostas inteligentes. Com a cifragem do lado do cliente do Workspace elegível, a organização controla as chaves adicionais do conteúdo; não é uma funcionalidade do Gmail pessoal.</dd>
+<dt>Dentro do serviço</dt><dd>Sem cifragem ponta a ponta por predefinição, mesmo entre contas Gmail.</dd>
+<dt>Para outros fornecedores</dt><dd>O TLS protege a entrega quando suportado; o Modo confidencial apenas restringe o acesso do destinatário.</dd>
+<dt>Quem detém as chaves da caixa de correio?</dt><dd>A Google controla as chaves do Gmail pessoal e pode tratar o conteúdo das mensagens.</dd>
+<dt>Como funciona</dt><dd>A Google pode tratar o conteúdo do correio normal mesmo quando ambos usam Gmail. A documentação afirma que não utiliza o conteúdo do correio para selecionar anúncios; trata-se de um compromisso da política, não de uma restrição criptográfica.</dd>
+<dt>Enviar para fora do serviço</dt><dd>A entrega externa normal usa TLS se o outro fornecedor o suportar. O Modo confidencial pode limitar o acesso ou o reencaminhamento, mas não oferece cifragem ponta a ponta. As organizações Workspace elegíveis podem ativar cifragem do lado do cliente com chaves geridas pela organização; os assuntos e outros cabeçalhos ficam fora dessa proteção.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://support.google.com/mail/answer/7039474?hl=en-GB">Gmail encryption levels</a></li>
+<li><a href="https://support.google.com/mail/answer/10434152?hl=en">Gmail privacy and ad policy</a></li>
+<li><a href="https://support.google.com/mail/answer/7674059">Confidential Mode</a></li>
+<li><a href="https://support.google.com/mail/answer/13317990?hl=en-PT">Workspace client-side encryption</a></li>
+</ul></details>
+<details id="app-email-outlook"><summary>Outlook.com</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A Microsoft detém as chaves da caixa. A cifragem paga de mensagens pode limitar o reencaminhamento, mas não é cifragem ponta a ponta por predefinição.</dd>
+<dt>Armazenamento e conservação</dt><dd>A Microsoft controla as chaves normais da caixa de correio. O portal de mensagens protegidas limita o acesso através da autenticação dos destinatários, sem estabelecer que só o remetente e o destinatário detêm as chaves. O S/MIME baseado em certificados é uma opção distinta para clientes compatíveis.</dd>
+<dt>Dentro do serviço</dt><dd>Sem cifragem ponta a ponta por predefinição no Outlook.com pessoal.</dd>
+<dt>Para outros fornecedores</dt><dd>TLS por predefinição quando disponível; as contas pagas podem usar o portal de mensagens protegidas da Microsoft.</dd>
+<dt>Quem detém as chaves da caixa de correio?</dt><dd>A Microsoft gere as chaves e o acesso ao correio normal.</dd>
+<dt>Como funciona</dt><dd>As mensagens pessoais do Outlook.com não têm cifragem ponta a ponta, mesmo quando o destinatário também usa Outlook. As opções Cifrar e Não reencaminhar do Microsoft 365 mantêm a mensagem protegida dentro do serviço Microsoft.</dd>
+<dt>Enviar para fora do serviço</dt><dd>O correio externo normal utiliza TLS oportunista. Com uma subscrição Pessoal ou Familiar elegível, um destinatário externo pode abrir uma mensagem protegida com a sua conta ou um código temporário. Alguns anexos descarregados perdem a proteção; Não reencaminhar pode manter restrições nos ficheiros Office suportados.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://support.microsoft.com/en-us/outlook/send-encrypted-messages-with-a-microsoft-365-personal-or-family-subscription">Microsoft 365 personal message encryption</a></li>
+<li><a href="https://support.microsoft.com/en-us/outlook/mail/set-up-outlook-to-use-s-mime-encryption">Microsoft: S/MIME and certificate requirements</a></li>
+</ul></details>
+<details id="app-email-icloud"><summary>iCloud Mail</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A Apple detém as chaves do Mail mesmo com a Proteção de dados avançada ativa. Ao contrário das Fotografias do iCloud, o correio não tem cifragem ponta a ponta.</dd>
+<dt>Armazenamento e conservação</dt><dd>A Apple detém as chaves de cifragem do iCloud Mail em ambos os modos de proteção. Ativar a Proteção de dados avançada altera as chaves dos dados iCloud elegíveis, mas não as do Mail. A Apple pode, portanto, decifrar tecnicamente o correio normal armazenado.</dd>
+<dt>Dentro do serviço</dt><dd>Sem cifragem ponta a ponta, mesmo entre dois endereços iCloud.</dd>
+<dt>Para outros fornecedores</dt><dd>O S/MIME opcional no Mail da Apple exige certificados compatíveis.</dd>
+<dt>Quem detém as chaves da caixa de correio?</dt><dd>A Apple detém as chaves do Mail com ou sem Proteção de dados avançada.</dd>
+<dt>Como funciona</dt><dd>O correio entre dois endereços iCloud continua sem cifragem ponta a ponta. A tabela de segurança da Apple lista explicitamente o Mail como cifrado no servidor, tanto na Proteção de dados padrão como na avançada.</dd>
+<dt>Enviar para fora do serviço</dt><dd>O correio externo normal não tem cifragem ponta a ponta. Os clientes Mail nativos da Apple suportam S/MIME opcional, que exige certificados compatíveis e configuração dos participantes; não protege automaticamente todas as mensagens.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://support.apple.com/en-us/102651">Apple iCloud data security overview</a></li>
+<li><a href="https://support.apple.com/en-us/102245">Apple: S/MIME certificate requirements in Mail</a></li>
+</ul></details>
+<details id="app-email-yahoo"><summary>Yahoo Mail</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A Yahoo pode ler o correio normal, incluindo anexos. A política europeia permite analisar mensagens comerciais.</dd>
+<dt>Armazenamento e conservação</dt><dd>A Yahoo pode tratar o conteúdo normal da caixa de correio. Na Europa, afirma que exclui as mensagens pessoais da análise de conteúdo para publicidade; as comerciais podem ser usadas para personalização com consentimento. Retirar o consentimento altera a utilização permitida, não quem pode decifrar o correio.</dd>
+<dt>Dentro do serviço</dt><dd>Sem cifragem ponta a ponta por predefinição; a Yahoo pode tratar o conteúdo das mensagens.</dd>
+<dt>Para outros fornecedores</dt><dd>O correio externo normal não tem cifragem ponta a ponta. O TLS protege a ligação quando suportado.</dd>
+<dt>Quem detém as chaves da caixa de correio?</dt><dd>A Yahoo controla o acesso ao conteúdo da caixa. As opções de privacidade não alteram quem detém as chaves.</dd>
+<dt>Como funciona</dt><dd>O Yahoo Mail não tem cifragem ponta a ponta por predefinição. A política europeia confirma a recolha de conteúdo e metadados do correio enviado e recebido, incluindo fotografias e anexos. As mensagens assinaladas como spam ou não spam podem ser revistas manualmente.</dd>
+<dt>Enviar para fora do serviço</dt><dd>As mensagens normais enviadas para outros fornecedores não têm cifragem ponta a ponta. O TLS, quando suportado, protege a ligação de entrega sem impedir os fornecedores de ler a mensagem.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://legal.yahoo.com/ie/en/yahoo/privacy/topic/ourproducts/index.html">Yahoo European product privacy policy</a></li>
+<li><a href="https://legal.yahoo.com/us/en/yahoo/privacy/products/communications/index.html">Yahoo US communications policy</a></li>
+</ul></details>
+<details id="app-email-fastmail"><summary>Fastmail</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Pago e sem anúncios, mas sem cifragem ponta a ponta integrada. O correio legível pelo servidor permite a pesquisa e filtragem de spam.</dd>
+<dt>Armazenamento e conservação</dt><dd>A Fastmail controla as chaves normais da caixa de correio e pode recuperar o acesso ao correio armazenado. A política de privacidade rejeita a criação de perfis para anúncios personalizados, mas isso não impede o acesso pelo servidor. Só o conteúdo com cifragem ponta a ponta independente fica protegido contra a leitura pelo fornecedor.</dd>
+<dt>Dentro do serviço</dt><dd>Sem cifragem ponta a ponta integrada, mesmo entre contas Fastmail.</dd>
+<dt>Para outros fornecedores</dt><dd>Os clientes de correio de terceiros compatíveis podem cifrar com PGP ou S/MIME.</dd>
+<dt>Quem detém as chaves da caixa de correio?</dt><dd>A Fastmail gere as chaves normais da caixa, apesar do seu modelo de negócio orientado para a privacidade.</dd>
+<dt>Como funciona</dt><dd>As mensagens normais são cifradas em trânsito e em repouso. A Fastmail afirma explicitamente que as suas aplicações não oferecem cifragem ponta a ponta, mesmo entre contas Fastmail. É uma opção deliberada entre funcionalidades, não ausência de cifragem normal.</dd>
+<dt>Enviar para fora do serviço</dt><dd>O correio externo normal usa proteção de transporte quando disponível. A Fastmail suporta clientes de terceiros que podem cifrar mensagens de forma independente com PGP ou S/MIME, desde que o destinatário tenha chaves e software compatíveis.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://www.fastmail.com/features/security/">Fastmail security and E2EE</a></li>
+<li><a href="https://www.fastmail.com/policies/privacy/">Fastmail privacy policy</a></li>
+</ul></details>
+</section>
+<section id="ai"><h2>Assistentes de IA</h2>
+<p>A IA comum na nuvem decifra pedidos para os processar. Um enclave seguro verificado procura isolar o processamento do fornecedor, mas continua a depender do hardware de confiança, da atestação, do software cliente e do código aprovado. A IA offline mantém os pedidos no dispositivo se funcionar realmente sem ligação.</p>
+<details id="app-ai-local-ai"><summary>Local AI (Ollama, LM Studio)</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Esta nota cobre modelos locais em execução offline. Prompts e respostas permanecem no teu dispositivo.</dd>
+<dt>Armazenamento e conservação</dt><dd>Com ligação à Internet, as aplicações podem contactar servidores de atualização. A nota exclui os modelos na nuvem do Ollama, que enviam pedidos para tratamento remoto.</dd>
+<dt>Offline</dt><dd>Sem conservação de pedidos pelo fornecedor; histórico local depende da aplicação.</dd>
+<dt>Acesso humano</dt><dd>A inferência offline não envia chats para o provedor para revisão.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://docs.ollama.com/faq">Ollama local FAQ</a></li>
+<li><a href="https://docs.ollama.com/cloud/faq">Ollama cloud FAQ</a></li>
+<li><a href="https://lmstudio.ai/docs/app/offline">LM Studio offline operation</a></li>
+</ul></details>
+<details id="app-ai-confer"><summary>Confer</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Os alertas são cifrados do teu dispositivo diretamente em um enclave de hardware (VM confidencial); seu aplicação verifica seu código em um log de transparência pública primeiro. Construído pelo criador do Signal.</dd>
+<dt>Armazenamento e conservação</dt><dd>A Confer documenta cifragem com chaves derivadas de passkeys nas conversas guardadas e na memória. A memória é extraída e pesquisada no dispositivo. A Confer diz que não utiliza conversas para treino nem publicidade. Apenas modelos abertos.</dd>
+<dt>Serviços ligados</dt><dd>Google Workspace (Gmail, Calendar, Drive), Fastmail, Notion, scite e Apple Health no iPhone. É possível adicionar servidores MCP personalizados para ligar outras ferramentas. Reveja as permissões: os dados enviados a serviços externos ficam sujeitos aos respetivos controlos.</dd>
+<dt>Histórico guardado</dt><dd>Histórico cifrado nos servidores; sem prazo de expiração definido.</dd>
+<dt>Memory</dt><dd>Memória cifrada entre conversas; sem prazo fixo publicado.</dd>
+<dt>Acesso humano</dt><dd>A arquitetura da Confer mantém as chaves das conversas e memória nos dispositivos e decifra pedidos apenas em hardware verificado. Depende da confiança no hardware, cliente e código aprovado.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://confer.to/blog/2026/01/private-inference">Confer: how private inference works</a></li>
+<li><a href="https://confer.to/blog/2025/12/passkey-encryption">Confer: passkey-derived encryption</a></li>
+<li><a href="https://confer.to/blog/2026/03/encrypted-memory">Confer: encrypted memory (Mar 2026)</a></li>
+<li><a href="https://arstechnica.com/security/2026/01/signal-creator-moxie-marlinspike-wants-to-do-for-ai-what-he-did-for-messaging">Ars Technica: Moxie&#x27;s Confer</a></li>
+</ul></details>
+<details id="app-ai-tinfoil"><summary>Tinfoil</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>O conversas é executado dentro de enclaves seguros; as aplicações verificam o código-fonte aberto exato e os pesos do modelo contra os registos de transparência em todas as conexões.</dd>
+<dt>Armazenamento e conservação</dt><dd>A Tinfoil diz que não treina com conversas. As cópias de segurança usam chaves detidas pelos dispositivos que, segundo a Tinfoil, não consegue decifrar, mesmo perante uma ordem legal. Depende da segurança do hardware AMD, Intel e NVIDIA.</dd>
+<dt>Cópias de segurança</dt><dd>Os backups cifrados usam chaves controladas pelo cliente. Proteja suas credenciais de recuperação.</dd>
+<dt>Conservação do conteúdo</dt><dd>O fornecedor não guarda conteúdo de conversas legível.</dd>
+<dt>Histórico guardado</dt><dd>Cópias cifradas; sem prazo de expiração verificado.</dd>
+<dt>Acesso humano</dt><dd>A arquitetura documentada da Tinfoil isola o texto legível em hardware atestado. Segundo a Tinfoil, uma verificação automática de infrações envia apenas um indicador e o identificador da conversa, não o conteúdo. Depende do hardware e código aprovado.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://tinfoil.sh/privacy">Tinfoil: privacy policy</a></li>
+<li><a href="https://tinfoil.sh/security-and-privacy-faq">Tinfoil: security &amp; privacy FAQ</a></li>
+<li><a href="https://docs.tinfoil.sh/verification/attestation-architecture">Tinfoil: hardware and client-side verification</a></li>
+<li><a href="https://docs.tinfoil.sh/security">Tinfoil: security design and limitations</a></li>
+</ul></details>
+<details id="app-ai-maple"><summary>Maple</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Modelos abertos em enclaves do AWS Nitro, cada modelo em seu próprio enclave atestado; o aplicação verifica o atestado do enclave antes de enviar. Na web, o código de verificação é servido pela Maple toda vez.</dd>
+<dt>Armazenamento e conservação</dt><dd>History encrypted and synced. Open source (MIT). Not audited yet; Maple says it&#x27;s working toward SOC 2.</dd>
+<dt>Garantias</dt><dd>A Maple publica detalhes de atestado. Sua página de prova diz que uma auditoria SOC 2 ainda está pendente.</dd>
+<dt>Histórico guardado</dt><dd>Cifrado e sincronizado; sem prazo fixo confirmado.</dd>
+<dt>Memória de longo prazo</dt><dd>Ainda não disponível no Maple Chat.</dd>
+<dt>Acesso humano</dt><dd>A Maple diz que os pedidos são decifrados apenas no ambiente atestado. A garantia depende do hardware da Amazon, do código publicado, das chaves de assinatura e do enclave verificado do modelo.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://maple.ai/proof">Maple: how it works + audit status</a></li>
+<li><a href="https://maple.ai/learn/compare">Maple: who reads your chats (Maple&#x27;s comparison)</a></li>
+<li><a href="https://maple.ai/proof/verify">Maple: how attestation is verified</a></li>
+</ul></details>
+<details id="app-ai-proton-lumo"><summary>Proton Lumo</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>O serviço decifra os pedidos nos servidores com GPU. O histórico guardado tem cifragem de acesso zero independente.</dd>
+<dt>Armazenamento e conservação</dt><dd>Segundo a Proton, o Lumo não guarda registos nem metadados das conversas e não as usa para treino. O histórico tem cifragem de acesso zero. Se enviares comentários, a equipa recebe o pedido e a resposta anonimizados.</dd>
+<dt>Sem treino</dt><dd>Pedidos eliminados após tratamento; sem registos de conversas, segundo a Proton.</dd>
+<dt>Histórico guardado</dt><dd>Cifragem de acesso zero; sem prazo de expiração verificado.</dd>
+<dt>Acesso humano</dt><dd>Não há indicação de revisão humana de rotina. Ao enviares comentários, a equipa do Lumo recebe o pedido e a resposta anonimizados. Os comentários sobre o Apertus também podem seguir para a ETH Zürich e a EPFL.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://proton.me/support/lumo-privacy">Proton: Lumo privacy</a></li>
+</ul></details>
+<details id="app-ai-duck-ai"><summary>Duck.ai</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>DuckDuckGo remove teu IP antes de encaminhar prompts. Modelos de tifo usam enclaves seguros. Outros provedores processam prompt de seus servidores.</dd>
+<dt>Armazenamento e conservação</dt><dd>Por predefinição, as conversas ficam no dispositivo. Os fornecedores não as podem usar para treino. A OpenAI e a Anthropic podem manter os pedidos em memória até uma hora. A Anthropic prevê ainda exceções legais e em caso de abuso.</dd>
+<dt>Sem treino</dt><dd>Os fornecedores eliminam pedidos após a resposta, com exceções.</dd>
+<dt>Conservação do conteúdo</dt><dd>Cache da OpenAI / Anthropic até 1 hora; exceções legais ou de abuso aplicáveis.</dd>
+<dt>Acesso humano</dt><dd>A DuckDuckGo analisa as conversas que partilhas ao enviar comentários. Descreve a análise automática de ficheiros e imagens, sem indicar revisão humana de rotina do texto. Os fornecedores externos preveem algumas exceções à conservação limitada.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://duckduckgo.com/duckduckgo-help-pages/duckai/ai-chat-privacy">DuckDuckGo: how Duck.ai protects privacy</a></li>
+<li><a href="https://duckduckgo.com/duckai/privacy-terms">Duck.ai privacy policy</a></li>
+</ul></details>
+<details id="app-ai-venice"><summary>Venice</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Modelos privados usam Venice ou parceiros de retenção zero. Modelos anônimos enviam conteúdo para um provedor externo com suas próprias políticas.</dd>
+<dt>Armazenamento e conservação</dt><dd>Anonymous providers may retain content. Check the privacy label before sending. TEE and E2EE modes require Pro.</dd>
+<dt>Modelos privados</dt><dd>Sem conservação de pedidos após o tratamento.</dd>
+<dt>Modelos anónimos</dt><dd>Conservação depende do fornecedor; sem prazo universal.</dd>
+<dt>Acesso humano</dt><dd>A Venice afirma não conseguir aceder aos pedidos nem às respostas. No modo Private, os fornecedores têm de descartar o conteúdo após o tratamento. No modo Anonymous, aplicam-se as regras de cada fornecedor, que podem permitir a conservação, a utilização ou a revisão humana.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://venice.ai/en/privacy">Venice: privacy modes</a></li>
+<li><a href="https://docs.venice.ai/overview/privacy">Venice docs: privacy</a></li>
+</ul></details>
+<details id="app-ai-microsoft-copilot"><summary>Microsoft Copilot</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A Microsoft processa chats. A FAQ de revisão humana citada cobre apenas o aplicação mais antigo.</dd>
+<dt>Armazenamento e conservação</dt><dd>A aplicação atualizada não usa conversas nem ficheiros para treinar modelos de base. Sem Microsoft 365, podes ver anúncios com base na conversa atual. Os anúncios personalizados também podem usar o histórico.</dd>
+<dt>Sem treino</dt><dd>A aplicação de consumo atualizada exclui conversas do treino de modelos de base.</dd>
+<dt>Histórico guardado</dt><dd>Sem limite de conservação de conversas verificado para a nova aplicação.</dd>
+<dt>Acesso humano</dt><dd>A Microsoft descreve a revisão humana para o aplicação mais antigo. Os documentos vinculados não estabelecem as regras de revisão do aplicação atualizado.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://www.microsoft.com/en-us/privacy/privacystatement">Microsoft: privacy statement</a></li>
+<li><a href="https://support.microsoft.com/en-us/privacy/microsoft-copilot/activity-history">Microsoft: Copilot activity history (new app)</a></li>
+<li><a href="https://support.microsoft.com/en-us/privacy/microsoft-copilot/privacy-controls">Microsoft: Copilot privacy controls</a></li>
+<li><a href="https://support.microsoft.com/en-us/microsoft-copilot/privacy-faq-for-microsoft-copilot">Microsoft: older Copilot privacy FAQ</a></li>
+</ul></details>
+<details id="app-ai-mistral-vibe"><summary>Mistral Vibe (ex-Le Chat)</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Mistral pode ler seus chats; a equipa pode ocasionalmente visualizá-los (por exemplo, chats relatados).</dd>
+<dt>Armazenamento e conservação</dt><dd>Treina com conversas Free, Pro, Teams e Student por predefinição; podes opor-te nas definições. Os modelos Labs e Public Preview e o feedback têm regras distintas. O modo temporário não guarda conversas no histórico nem as utiliza para treino; pode haver conservação legal. As conversas normais ficam até à eliminação, com períodos de tolerância e exceções.</dd>
+<dt>Contas da UE</dt><dd>O provedor francês. RGPD se aplica. A hospedagem padrão é no EEE, mas alguns recursos transferem temporariamente dados para fora da UE. Isso dá à Mistral uma vantagem sobre a Claude para a hospedagem no EEE.</dd>
+<dt>Treino ativo/desativado</dt><dd>Conversas guardadas até à eliminação da conversa ou da conta.</dd>
+<dt>Cópias para treino</dt><dd>Sem prazo definido publicado.</dd>
+<dt>Conversa temporária</dt><dd>Não guardada no histórico; prazo nos servidores não verificado.</dd>
+<dt>Acesso humano</dt><dd>O pessoal autorizado da Mistral pode aceder ocasionalmente às conversas, por exemplo quando denuncias ou avalias uma resposta.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://legal.mistral.ai/terms/privacy-policy/">Mistral: Vibe retention and product improvement</a></li>
+<li><a href="https://legal.mistral.ai/terms/eu-consumers-terms-of-service/">Mistral: EEA consumer terms</a></li>
+<li><a href="https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models">Mistral: do you train on my data?</a></li>
+<li><a href="https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training">Mistral: how to opt out</a></li>
+<li><a href="https://help.mistral.ai/en/articles/347629-where-do-you-store-my-data-or-my-organization-s-data">Mistral: where data is stored</a></li>
+<li><a href="https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe">Mistral: Le Chat is now Vibe</a></li>
+<li><a href="https://docs.mistral.ai/llms/vibe/llms-full.txt">Mistral: Vibe documentation, Temporary Chat</a></li>
+<li><a href="https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr">Mistral: retention limitations</a></li>
+<li><a href="https://help.mistral.ai/en/articles/347632-can-other-people-view-my-conversations">Mistral: can other people view my conversations?</a></li>
+</ul></details>
+<details id="app-ai-claude"><summary>Claude</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A Anthropic pode rever conversas sinalizadas e comentários enviados.</dd>
+<dt>Armazenamento e conservação</dt><dd>Anthropic describes a choice about general training without specifying a preselected setting. If enabled, de-identified data may be kept for up to five years. Incognito chats are excluded from general training. Feedback and safety flags have separate rules.</dd>
+<dt>Contas da UE</dt><dd>O RGPD se aplica, mas os dados pessoais vão para servidores dos EUA ou outros países fora do EEE e do Reino Unido.</dd>
+<dt>Conservação</dt><dd>As entradas e saídas sinalizadas podem ser mantidas por dois anos. As pontuações de classificação de confiança e segurança podem permanecer por sete.</dd>
+<dt>Treino ativo</dt><dd>Até 5 anos para dados de treino desidentificados.</dd>
+<dt>Treino desativado</dt><dd>Conversas guardadas até serem eliminadas; remoção até 30 dias.</dd>
+<dt>Modo incógnito</dt><dd>30 dias; sem treino geral de modelos.</dd>
+<dt>Exceções</dt><dd>Conteúdo sinalizado até 2 anos; feedback 5 anos.</dd>
+<dt>Acesso humano</dt><dd>A Anthropic documenta acesso limitado a conteúdo sinalizado e feedback. Entradas e saídas sinalizadas podem ser conservadas até dois anos e pontuações de classificação até sete anos. Se permitires a melhoria do modelo, conversas desidentificadas podem também ser utilizadas para treino.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://www.anthropic.com/legal/privacy">Anthropic: international transfers and EEA controller</a></li>
+<li><a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">Anthropic: is my data used for training?</a></li>
+<li><a href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data">Anthropic: how long data is stored</a></li>
+<li><a href="https://privacy.claude.com/en/articles/10458704-how-does-anthropic-protect-the-personal-data-of-claude-users">Anthropic: who can access your data</a></li>
+</ul></details>
+<details id="app-ai-chatgpt"><summary>ChatGPT</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A OpenAI pode ler as tuas conversas.</dd>
+<dt>Armazenamento e conservação</dt><dd>Nos espaços pessoais Free, Plus e Pro, a melhoria do modelo está ativa por predefinição; desativa-a nos controlos de dados. As conversas eliminadas são programadas para remoção em 30 dias, exceto se já desidentificadas ou conservadas por motivos legais ou de segurança. As conversas temporárias ficam fora do treino geral e são normalmente removidas em 30 dias.</dd>
+<dt>Definições</dt><dd>Melhore o modelo para que todos excluam novas conversas do treino. Isso não exclui todo o acesso humano autorizado.</dd>
+<dt>Treino ativo/desativado</dt><dd>Guardadas até serem eliminadas; remoção até 30 dias após a eliminação.</dd>
+<dt>Cópias para treino</dt><dd>Sem limite de conservação definido publicado.</dd>
+<dt>Conversa temporária</dt><dd>Até 30 dias.</dd>
+<dt>Acesso humano</dt><dd>Funcionários autorizados e prestadores de serviços da OpenAI podem ler conversas para investigar abusos ou incidentes de segurança, prestar apoio, tratar de questões legais ou melhorar modelos. A exclusão do treino só afeta o último motivo. A OpenAI regista cada acesso.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://openai.com/policies/eu-privacy-policy/">OpenAI: EU privacy policy</a></li>
+<li><a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt">OpenAI: data controls</a></li>
+<li><a href="https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt">OpenAI: chat retention</a></li>
+<li><a href="https://help.openai.com/en/articles/7039943-how-openai-handles-data-in-consumer-services">OpenAI: authorized human access to content</a></li>
+</ul></details>
+<details id="app-ai-perplexity"><summary>Perplexity</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A Perplexity pode ler as tuas pesquisas e conversas.</dd>
+<dt>Armazenamento e conservação</dt><dd>A opção de treino «AI data retention» está ativa por predefinição nos planos Free, Pro e Max. Desativá-la não apaga os dados já recolhidos. As sessões em modo incógnito expiram em 24 horas, sem garantia de eliminação imediata no servidor.</dd>
+<dt>Treino ativo/desativado</dt><dd>Informação pessoal conservada enquanto a conta está ativa.</dd>
+<dt>Eliminação da conta</dt><dd>Até 30 dias.</dd>
+<dt>Modo incógnito</dt><dd>A sessão expira em 24 horas; eliminação nos servidores não especificada.</dd>
+<dt>Acesso humano</dt><dd>As páginas da Perplexidade não dizem se as pessoas leem seus tópicos. O silêncio não é uma promessa.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://www.perplexity.ai/help-center/en/articles/11564572-data-collection-at-perplexity">Perplexity: data collection</a></li>
+</ul></details>
+<details id="app-ai-grok"><summary>Grok</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A XAI pode ler seus chats; a equipa autorizada pode revisá-los.</dd>
+<dt>Armazenamento e conservação</dt><dd>As conversas servem para treino por predefinição, salvo se desativares «Improve the model». Em certas regiões, esta opção exige sessão iniciada. As conversas privadas ficam fora do treino e são normalmente eliminadas em 30 dias. Podem permanecer dados desidentificados ou pseudonimizados desligados da conta e registos necessários por motivos legais ou de segurança.</dd>
+<dt>Treino ativo/desativado</dt><dd>Guardadas até serem eliminadas; remoção até 30 dias.</dd>
+<dt>Cópias para treino</dt><dd>Sem prazo definido publicado.</dd>
+<dt>Conversa privada</dt><dd>Até 30 dias; excluída do treino.</dd>
+<dt>Acesso humano</dt><dd>A equipa autorizada pode revisar conversas para melhoria de modelo, investigações de uso indevido ou conformidade legal. O FAQ não especifica quais regras de revisão se aplicam ao Chat Privado.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://x.ai/legal/europe-privacy-policy-addendum">Grok: European privacy addendum</a></li>
+<li><a href="https://x.ai/legal/faq">xAI: consumer FAQ</a></li>
+<li><a href="https://help.x.com/en/using-x/about-grok">X Help: about Grok</a></li>
+</ul></details>
+<details id="app-ai-gemini"><summary>Gemini</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Google e seus contratantes rever alguns chats. Desativar Gemini History não pára toda a revisão humana.</dd>
+<dt>Armazenamento e conservação</dt><dd>Por predefinição, o histórico de adultos elimina conversas antigas após 18 meses. Com o histórico desativado, a Google diz conservar novas conversas associadas à conta durante cerca de dois meses; a alteração está a ser disponibilizada. Ficam fora do treino do modelo, mas o tratamento de feedback e segurança pode continuar. As cópias revistas podem permanecer até três anos.</dd>
+<dt>Definições</dt><dd>Verifica o histórico, o treino e a eliminação automática do Gemini. Uma cópia revista pode permanecer após a eliminação da conversa.</dd>
+<dt>Treino ativo/desativado</dt><dd>A conservação depende da definição de histórico, que é independente.</dd>
+<dt>Histórico ativo</dt><dd>18 meses por predefinição; 3, 36 meses ou sem limite.</dd>
+<dt>Histórico desativado</dt><dd>Cerca de 2 meses, também para conversas temporárias.</dd>
+<dt>Conversas revistas por humanos</dt><dd>Até 3 anos; não são eliminadas com o histórico.</dd>
+<dt>Acesso humano</dt><dd>Funcionários e prestadores de serviços da Google leem uma amostra das conversas depois de estas serem separadas da conta. As cópias revistas podem ser guardadas até três anos, mesmo depois de apagares a atividade. A Google recomenda que não introduzas informação que não queiras que um revisor veja.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://policies.google.com/privacy?hl=en">Google: data locations</a></li>
+<li><a href="https://policies.google.com/terms?hl=en&amp;gl=PT">Google: terms for Portugal</a></li>
+<li><a href="https://support.google.com/gemini/answer/13594961?hl=en">Google: Gemini Apps Privacy Hub</a></li>
+<li><a href="https://support.google.com/gemini/answer/13278892?hl=en&amp;co=GENIE.Platform%3ADesktop">Google: Gemini History controls and rollout</a></li>
+</ul></details>
+<details id="app-ai-manus"><summary>Manus</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Manus processa suas tarefas e ficheiros.</dd>
+<dt>Armazenamento e conservação</dt><dd>A Manus pode utilizar dados desidentificados para melhorar os modelos. A política prevê oposição por e-mail consoante a jurisdição, não uma opção universal nas definições. A eliminação demora normalmente até 30 dias, com exceções legais e de desidentificação.</dd>
+<dt>Treino ativo/desativado</dt><dd>Sem prazo específico de treino verificado.</dd>
+<dt>Eliminação</dt><dd>Normalmente até 30 dias após a eliminação pelo utilizador; há exceções legais, de segurança e desidentificação.</dd>
+<dt>Acesso humano</dt><dd>A política de privacidade da Manus não diz se a equipa leu suas tarefas.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://manus.im/privacy">Manus: privacy policy</a></li>
+<li><a href="https://business.meta.com/news/manus-joins-meta-accelerating-ai-innovation-for-businesses/">Meta: Manus joins Meta</a></li>
+</ul></details>
+<details id="app-ai-meta-ai"><summary>Meta AI</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A Meta pode tratar conversas normais com IA. O modo incógnito utiliza um ambiente protegido que, segundo a Meta, não consegue ler, quando a funcionalidade está disponível.</dd>
+<dt>Armazenamento e conservação</dt><dd>A Meta diz usar interações com IA para treino na UE e descreve como contestar o uso de dados públicos. Anunciou anúncios e recomendações com base nas conversas na maioria das regiões, sem confirmar a disponibilidade em Portugal.</dd>
+<dt>Conversas normais</dt><dd>Sem prazo específico de treino ou conservação de conversas verificado.</dd>
+<dt>Acesso humano</dt><dd>Os anúncios vinculados não especificam quando a equipa revisa conversas comuns. Meta diz que não pode ler conversas de conversas anônimo.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://about.fb.com/news/2025/04/making-ai-work-harder-for-europeans/">Meta: EU training and objections</a></li>
+<li><a href="https://about.fb.com/news/2025/10/improving-your-recommendations-apps-ai-meta">Meta: regional rollout of AI-based recommendations</a></li>
+<li><a href="https://about.fb.com/news/2026/05/incognito-chat-whatsapp-meta-ai/">Meta: Incognito Chat</a></li>
+<li><a href="https://about.fb.com/news/2023/09/privacy-matters-metas-generative-ai-features">Meta: how generative AI handles conversations</a></li>
+<li><a href="https://faq.whatsapp.com/2089630958184255">WhatsApp: Incognito Chat and Private Processing availability</a></li>
+</ul></details>
+<details id="app-ai-deepseek"><summary>DeepSeek</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A DeepSeek pode ler as tuas conversas.</dd>
+<dt>Armazenamento e conservação</dt><dd>Armazenamento e tratamento na China. Os pedidos são usados para treino, salvo se desativares «Improve the model for everyone». Sem prazo fixo de conservação.</dd>
+<dt>Jurisdição</dt><dd>A política de privacidade identifica o armazenamento na República Popular da China.</dd>
+<dt>Treino ativo/desativado</dt><dd>Sem limite de conservação de conversas publicado.</dd>
+<dt>Exclusão do treino</dt><dd>Não elimina automaticamente o histórico existente.</dd>
+<dt>Acesso humano</dt><dd>As políticas do DeepSeek descrevem apenas a filtragem automatizada de riscos, não se os funcionários leem chats. Os dados estão na China, sob a lei chinesa.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html">DeepSeek: privacy policy</a></li>
+</ul></details>
+<details id="app-ai-kimi"><summary>Kimi</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A Moonshot AI pode ler as tuas conversas.</dd>
+<dt>Armazenamento e conservação</dt><dd>A política internacional permite armazenamento no estrangeiro sem indicar o país; o centro de ajuda indica a China continental. As conversas podem ser usadas para treino; podes opor-te por e-mail. O centro de ajuda indica até 30 dias de calendário.</dd>
+<dt>Jurisdição</dt><dd>A política de privacidade internacional não indica um país de armazenamento; o centro de ajuda indica a China continental.</dd>
+<dt>Treino ativo/desativado</dt><dd>Sem prazo de conservação verificado; o histórico permanece após exclusão do treino.</dd>
+<dt>Exclusão do treino</dt><dd>Até 30 dias de calendário após verificação da identidade, segundo o centro de ajuda internacional; não é um prazo de eliminação.</dd>
+<dt>Acesso humano</dt><dd>As páginas da Kimi não dizem se a equipa lê conversas. A informação sobre armazenamento internacional é contraditória.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://www.kimi.com/help/others/data-usage">Kimi: mainland China help centre</a></li>
+<li><a href="https://www.kimi.ai/user/agreement/userPrivacy?version=v2">Kimi: international privacy policy</a></li>
+<li><a href="https://www.kimi.ai/user/agreement/modelUse?version=v2">Kimi: international terms and training opt-out</a></li>
+<li><a href="https://www.kimi.ai/help/others/data-usage">Kimi: international help centre (storage and opt-out)</a></li>
+</ul></details>
+</section>
+<section id="agent"><h2>Agentes de IA</h2>
+<details id="app-agent-muse"><summary>Muse (Meta)</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>O teu próprio computador na nuvem, com VM Confidencial opcional quando disponível. A página de ajuda mais recente da Meta descreve-a, mas o acesso pode variar por região e disponibilidade.</dd>
+<dt>Proteção</dt><dd>VM confidencial opcional</dd>
+<dt>Onde funciona o agente</dt><dd>O Muse funciona num computador que a Meta aloja para ti. Podes escolher o modo separado de VM confidencial.</dd>
+<dt>Quem pode aceder ao conteúdo?</dt><dd>Na VM confidencial, a Meta diz não conseguir ler as tuas conversas, memórias ou ficheiros, salvo as exceções indicadas. O modo normal não faz essa promessa.</dd>
+<dt>Memória e credenciais</dt><dd>Os dados de acesso ficam separados do agente. Mesmo no modo confidencial, a Meta continua a ver detalhes de utilização e ligação.</dd>
+<dt>Mais detalhes</dt><dd>O treino começa ativo no modo normal, mas podes desativá-lo. A VM Confidencial, quando disponível, foi concebida para excluir as interações protegidas do treino; algumas funcionalidades ainda não são suportadas. Produtos Meta, conectores não confidenciais e feedback voluntário podem expor dados partilhados.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://www.meta.com/help/superintelligence/947796291517569/">Confidential VM</a></li>
+<li><a href="https://www.meta.com/help/superintelligence/2225571704857152/">Muse data controls</a></li>
+<li><a href="https://www.meta.com/help/artificial-intelligence/1047255454427887">Meta: Muse credential storage and data handling</a></li>
+<li><a href="https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil">Meta: Muse country rollout (Brazil)</a></li>
+</ul></details>
+<details id="app-agent-dots"><summary>Dots (ChatGPT)</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Dá-lhe acesso às tuas aplicações e pode trabalhar por ti na nuvem. Não há cifragem de conteúdo comprovadamente exclusiva do utilizador.</dd>
+<dt>Proteção</dt><dd>Alojado pelo fornecedor</dd>
+<dt>Onde funciona o agente</dt><dd>A OpenAI aloja o computador que o teu dot usa. Também podes ligar os teus dispositivos em separado.</dd>
+<dt>Quem pode aceder ao conteúdo?</dt><dd>Não encontrámos provas de que só tu detenhas as chaves das conversas, memória ou atividade.</dd>
+<dt>Memória e credenciais</dt><dd>O teu dot pode usar as mesmas aplicações que ligaste ao ChatGPT. Podes desligá-las ou alterar permissões.</dd>
+<dt>Mais detalhes</dt><dd>Se lhe deres acesso a uma conta, pode encontrar informação pessoal. As aprovações controlam o que o agente faz, mas não impedem a OpenAI de ler o que envia à IA. Consulta as definições de treino e eliminação.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://openai.com/security-and-privacy/dots-privacy/">Dots privacy center</a></li>
+<li><a href="https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs">Dots privacy FAQ</a></li>
+</ul></details>
+<details id="app-agent-duet"><summary>Claude Duet</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>O navegador próprio na nuvem mantém as palavras-passe longe do modelo. Isso não torna as conversas E2EE.</dd>
+<dt>Proteção</dt><dd>Alojado pelo fornecedor</dd>
+<dt>Onde funciona o agente</dt><dd>A Anthropic dá ao Duet um computador dedicado na nuvem e um navegador separado.</dd>
+<dt>Quem pode aceder ao conteúdo?</dt><dd>Manter as palavras-passe longe do modelo é útil, mas a Anthropic continua a poder processar conversas normais e dados ligados.</dd>
+<dt>Memória e credenciais</dt><dd>A Anthropic diz que o Claude não consegue ler diretamente palavras-passe, cookies ou tokens do navegador, embora possa trabalhar nas contas que aprovaste.</dd>
+<dt>Mais detalhes</dt><dd>O Duet pode recordar o contexto do trabalho e usar contas aprovadas. O navegador separado e as aprovações reduzem o risco de expor acessos, mas não dão E2EE aos pedidos ou à memória.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://claude.com/resources/articles/claude-duet-safety-privacy-and-security">Duet safety, privacy and security</a></li>
+</ul></details>
+<details id="app-agent-grok"><summary>Grok Bot</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Os teus bots partilham um computador na nuvem. Outros utilizadores ficam de fora, mas a privacidade perante a xAI não está comprovada.</dd>
+<dt>Proteção</dt><dd>Alojado pelo fornecedor</dd>
+<dt>Onde funciona o agente</dt><dd>A xAI dá aos teus bots um computador na nuvem que permanece entre tarefas.</dd>
+<dt>Quem pode aceder ao conteúdo?</dt><dd>Não verificámos que só tu possas decifrar conversas ou dados guardados. A cifragem em trânsito e no armazenamento não chega para o demonstrar.</dd>
+<dt>Memória e credenciais</dt><dd>Os teus bots podem partilhar o mesmo computador, ficheiros e contas com sessão iniciada.</dd>
+<dt>Mais detalhes</dt><dd>Se ligares uma conta ou guardares algo no computador, pensa no que os outros bots podem conseguir aceder. A documentação pública não demonstra que a própria xAI fique sem acesso a todas as funções.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://x.ai/bot">Grok Bot</a></li>
+<li><a href="https://x.ai/news/introducing-grok-bot">Grok Bot introduction</a></li>
+</ul></details>
+<details id="app-agent-gemini"><summary>Gemini Tasks</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>O Gemini pode manter tarefas em execução na nuvem da Google, usando aplicações ligadas e sites com sessão iniciada.</dd>
+<dt>Proteção</dt><dd>Alojado pelo fornecedor</dd>
+<dt>Onde funciona o agente</dt><dd>As tarefas correm nos servidores da Google, que podem incluir um computador e navegador remotos.</dd>
+<dt>Quem pode aceder ao conteúdo?</dt><dd>Não verificámos cifragem exclusiva do utilizador para pedidos ou resultados de tarefas normais.</dd>
+<dt>Memória e credenciais</dt><dd>Pode trabalhar com aplicações ligadas, sessões do navegador, horários e instruções. Pensa na informação pessoal que podem conter.</dd>
+<dt>Mais detalhes</dt><dd>O aviso de privacidade da Google explica o que recolhe e durante quanto tempo guarda dados. Os serviços ligados têm regras próprias. Desativar o treino não impede a Google de processar um pedido.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://support.google.com/gemini/answer/13594961?hl=en">Gemini Apps Privacy Hub</a></li>
+<li><a href="https://support.google.com/gemini/answer/16821166?hl=en">Google: Gemini Tasks and connected apps</a></li>
+</ul></details>
+<details id="app-agent-manus"><summary>Manus Cloud Computer</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Um computador Linux que continua ativo na nuvem, mesmo quando não o estás a usar.</dd>
+<dt>Proteção</dt><dd>Alojado pelo fornecedor</dd>
+<dt>Onde funciona o agente</dt><dd>O Manus dá-te um computador na nuvem que fica sempre ativo. As tarefas individuais normais usam ambientes temporários.</dd>
+<dt>Quem pode aceder ao conteúdo?</dt><dd>Não encontrámos provas de que só tu tenhas as chaves dos ficheiros normais do computador na nuvem ou dos pedidos ao modelo.</dd>
+<dt>Memória e credenciais</dt><dd>Ficheiros, aplicações instaladas e programas em execução podem permanecer nesse computador. Os resultados de tarefas temporárias podem ficar no histórico.</dd>
+<dt>Mais detalhes</dt><dd>A função de computador local pode usar o teu dispositivo, mas isso não significa que a IA também corra nele. O perfil principal do Manus explica a política de dados.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://help.manus.im/en/articles/15392111-what-is-the-cloud-computer">Cloud Computer</a></li>
+<li><a href="https://help.manus.im/en/articles/11711838-how-can-manus-ensure-the-security-of-user-information">Security of user information</a></li>
+</ul></details>
+<details id="app-agent-hark"><summary>Hark</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Recorda o teu trabalho e usa um computador na nuvem. O cofre de acessos não torna toda a conversa privada perante o Hark.</dd>
+<dt>Proteção</dt><dd>Alojado pelo fornecedor</dd>
+<dt>Onde funciona o agente</dt><dd>O Hark corre num computador na nuvem e mantém memória de longo prazo.</dd>
+<dt>Quem pode aceder ao conteúdo?</dt><dd>O Hark descreve limites e auditorias ao acesso dos funcionários. Não verificámos que a empresa esteja impossibilitada de aceder por cifragem.</dd>
+<dt>Memória e credenciais</dt><dd>O Hark diz que o cofre protege os dados de acesso e só os decifra onde o site de destino precisa deles.</dd>
+<dt>Mais detalhes</dt><dd>Com o tempo, uma conversa contínua e aplicações ligadas podem acumular muita informação pessoal. Proteger palavras-passe e limitar o acesso dos funcionários não equivale a cifrar todas as conversas e memória com uma chave só tua.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://hark.com/using-hark">Using Hark Pro</a></li>
+</ul></details>
+<details id="app-agent-hermes"><summary>Hermes Agent</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>O teu computador, a tua escolha de modelo de IA. Se usares um modelo na nuvem, alguma informação pode continuar a sair do dispositivo.</dd>
+<dt>Proteção</dt><dd>Depende da configuração</dd>
+<dt>Onde funciona o agente</dt><dd>Executa o Hermes no teu computador ou num servidor remoto, com um modelo local ou na nuvem.</dd>
+<dt>Quem pode aceder ao conteúdo?</dt><dd>Com um modelo local, os pedidos podem permanecer no teu equipamento. Se escolheres um modelo na nuvem, recebe o que o Hermes lhe envia.</dd>
+<dt>Memória e credenciais</dt><dd>O Hermes guarda a memória em ficheiros no computador onde corre. Pode incluir essas memórias em pedidos futuros ao modelo.</dd>
+<dt>Mais detalhes</dt><dd>Pensa na cifragem do disco, em quem pode aceder ao computador e nas ferramentas que permites usar. Serviços externos e aplicações de mensagens continuam a poder receber dados. Ser código aberto não torna tudo cifrado.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent documentation</a></li>
+<li><a href="https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/memory.md">Persistent memory</a></li>
+</ul></details>
+<details id="app-agent-openclaw"><summary>OpenClaw</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Podes alojá-lo e escolher IA local ou na nuvem. A privacidade depende do que ligares.</dd>
+<dt>Proteção</dt><dd>Depende da configuração</dd>
+<dt>Onde funciona o agente</dt><dd>Executa o agente no teu equipamento ou num servidor remoto, depois escolhe um modelo local ou externo.</dd>
+<dt>Quem pode aceder ao conteúdo?</dt><dd>Um modelo local pode manter os pedidos longe de fornecedores externos de IA. Um modelo na nuvem pode ler o que o OpenClaw lhe envia.</dd>
+<dt>Memória e credenciais</dt><dd>Protege os dados guardados e acessos do agente no computador. As aplicações ligadas têm regras de acesso próprias.</dd>
+<dt>Mais detalhes</dt><dd>Alojar o agente não torna local o modelo na nuvem. Limita o acesso às ferramentas, protege o computador e verifica o que cada ligação consegue ver. Alojamento próprio não é o mesmo que E2EE.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://docs.openclaw.ai/gateway/local-models">Local models</a></li>
+<li><a href="https://docs.openclaw.ai/providers">Model providers</a></li>
+<li><a href="https://docs.openclaw.ai/gateway/security/secrets-and-storage">OpenClaw: secrets and local storage</a></li>
+</ul></details>
+</section>
+<section id="integration"><h2>IA noutras aplicações</h2>
+<details id="app-integration-meta"><summary>Meta AI in Meta apps</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Falar com a Meta AI é diferente de conversar com um amigo. O Processamento Privado opcional do WhatsApp está limitado a funcionalidades e utilizadores elegíveis.</dd>
+<dt>Onde aparece</dt><dd>WhatsApp · Instagram · Messenger · Facebook · Threads</dd>
+<dt>Quem pode aceder ao conteúdo?</dt><dd>A Meta pode processar o que envias à IA, incluindo mensagens que alguém partilhe com ela. As conversas cifradas normais entre pessoas funcionam de outra forma.</dd>
+<dt>Processamento</dt><dd>Quando disponíveis, os resumos e a ajuda à escrita do WhatsApp usam Processamento Privado opcional, desativado por predefinição. Segundo a Meta, não consegue ver o conteúdo enviado por essas funções. Uma conversa normal com a Meta AI não usa esta proteção por predefinição.</dd>
+<dt>Mais detalhes</dt><dd>A Meta diz que não treina com mensagens privadas entre amigos ou familiares, salvo quando alguém as partilha com IA. As conversas normais com IA podem ser usadas para treino e revistas por pessoas. O Processamento Privado é opcional e está desativado por predefinição para resumos e ajuda à escrita; a disponibilidade varia por país, idioma e conta. A Privacidade avançada da conversa pode restringir funcionalidades de IA.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://about.fb.com/news/2023/09/privacy-matters-metas-generative-ai-features/">Meta AI privacy</a></li>
+<li><a href="https://engineering.fb.com/2025/04/29/security/whatsapp-private-processing-ai-tools/">WhatsApp Private Processing</a></li>
+<li><a href="https://blog.whatsapp.com/catch-up-on-conversations-with-private-message-summaries">Private message summaries</a></li>
+<li><a href="https://blog.whatsapp.com/get-the-tone-of-your-message-right-with-private-writing-help">Private writing help</a></li>
+<li><a href="https://about.fb.com/news/2023/09/privacy-matters-metas-generative-ai-features">Meta: how generative AI handles conversations</a></li>
+<li><a href="https://faq.whatsapp.com/2089630958184255">WhatsApp: Private Processing and availability</a></li>
+<li><a href="https://faq.whatsapp.com/757041863725594?cms_platform=iphone">WhatsApp: Private Processing defaults and controls</a></li>
+<li><a href="https://faq.whatsapp.com/1207413184018819">WhatsApp: regional rollout</a></li>
+</ul></details>
+<details id="app-integration-gemini"><summary>Gemini in Google apps</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>O Gemini dentro do Gmail segue regras diferentes do Gemini com acesso à tua caixa de correio. As conversas com Gemini no Messages não têm E2EE.</dd>
+<dt>Onde aparece</dt><dd>Gmail · Google Messages · Google Chat · Google Workspace</dd>
+<dt>Quem pode aceder ao conteúdo?</dt><dd>A Google pode processar os emails ou documentos de que precisa para responder. O Gemini integrado no Gmail não é cifrado com chaves só tuas. A Google também diz que as conversas diretas com o Gemini no Messages não têm E2EE.</dd>
+<dt>Processamento</dt><dd>Nos planos Google AI elegíveis, a Google diz que o Gemini dentro do Workspace não treina com esse conteúdo nem guarda pedidos e respostas sem autorização. Liga a caixa de correio à aplicação Gemini separada e aplicam-se outras regras.</dd>
+<dt>Mais detalhes</dt><dd>Com o histórico do Gemini ativo, informação de aplicações ligadas, incluindo excertos relevantes e inferências, pode ser usada para melhoria do serviço e treino e revista por pessoas. As funcionalidades inteligentes do Workspace e o histórico do Gemini têm controlos distintos.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://support.google.com/mail/answer/14615114?hl=en-EU">Gemini in Gmail and Workspace</a></li>
+<li><a href="https://support.google.com/gemini/answer/16836988?hl=en">Connected Apps personalization</a></li>
+<li><a href="https://support.google.com/gemini/answer/14599070?hl=en-gb">Gemini in Google Messages</a></li>
+<li><a href="https://support.google.com/gemini/answer/14599070?hl=en">Google: Gemini in Messages is not E2EE</a></li>
+</ul></details>
+<details id="app-integration-copilot"><summary>Copilot in Microsoft apps</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A Microsoft pode processar o conteúdo que pedes ao Copilot para usar. O Copilot dentro do Microsoft 365 tem regras próprias de não treino.</dd>
+<dt>Onde aparece</dt><dd>Outlook · Teams · Microsoft 365</dd>
+<dt>Quem pode aceder ao conteúdo?</dt><dd>O Copilot pode ler emails, ficheiros e outros dados que tem permissão para usar. Adicionar IA a uma aplicação não torna o conteúdo E2EE.</dd>
+<dt>Processamento</dt><dd>A Microsoft diz que pedidos, respostas e ficheiros nas aplicações Microsoft 365 pessoais não são usados para treinar modelos de base. O Copilot Chat de trabalho e escola também exclui esse treino e tem proteções empresariais próprias.</dd>
+<dt>Mais detalhes</dt><dd>Não treinar não significa não guardar histórico. O Copilot Chat de trabalho e escola guarda pedidos e respostas, que administradores de TI autorizados podem consultar. O Copilot no Outlook também pode usar outras contas de correio que tenhas ligado ao Outlook.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://support.microsoft.com/en-gb/privacy/copilot-in-microsoft-365-apps-for-home-your-data-and-privacy">Microsoft 365 home privacy</a></li>
+<li><a href="https://support.microsoft.com/en-us/privacy/data-protection-when-using-microsoft-365-copilot-chat-for-work-or-school">Work and school Copilot data protection</a></li>
+<li><a href="https://support.microsoft.com/en-us/outlook/sharing-copilot-in-outlook">Copilot in Outlook</a></li>
+</ul></details>
+<details id="app-integration-apple"><summary>Apple Intelligence in apps</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Muitos pedidos ficam no teu dispositivo. Para tarefas mais exigentes, o Private Cloud Compute foi concebido para manter os teus dados fora do alcance da Apple.</dd>
+<dt>Onde aparece</dt><dd>Mensagens · Mail · Siri · Ferramentas de escrita</dd>
+<dt>Quem pode aceder ao conteúdo?</dt><dd>A Apple Intelligence pode funcionar diretamente no teu dispositivo. Quando precisa de um modelo maior, o Private Cloud Compute da Apple foi concebido para que só equipamento verificado na nuvem possa ler os dados necessários ao pedido. A Apple afirma não poder aceder ao conteúdo e os servidores não o guardam após responder.</dd>
+<dt>Processamento</dt><dd>O PCC é mais do que uma ligação cifrada. O teu dispositivo verifica uma prova criptográfica do equipamento e software do servidor (atestação), depois cifra o pedido para esse servidor verificado. A IA lê-o dentro do ambiente protegido e devolve a resposta. A Apple concebeu o PCC sem acesso normal de administradores aos dados em processamento e publica versões do software para inspeção independente. O guia de segurança atual abrange tanto servidores Apple silicon como servidores confidenciais da Google Cloud.</dd>
+<dt>Mais detalhes</dt><dd>Essa proteção aplica-se ao PCC, não a todas as funções da Siri. A extensão opcional do ChatGPT envia pedidos e anexos selecionados à OpenAI: sem conta, a Apple diz que não são guardados ou usados para treino, salvo armazenamento exigido por lei; com conta, aplicam-se as políticas da OpenAI. Ativar Melhorar Siri e Apple Intelligence também pode permitir registos adicionais da Siri. Podes consultar a atividade do PCC em Definições → Privacidade e segurança → Relatório da Apple Intelligence.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://support.apple.com/en-euro/guide/iphone/iphe3f499e0e/ios">Apple Intelligence privacy</a></li>
+<li><a href="https://www.apple.com/legal/privacy/data/en/third-party-ai/">ChatGPT extension privacy</a></li>
+<li><a href="https://www.apple.com/legal/privacy/data/en/improve-intelligence/">Improve Siri &amp; Apple Intelligence</a></li>
+<li><a href="https://security.apple.com/documentation/private-cloud-compute/">Private Cloud Compute security guide</a></li>
+<li><a href="https://security.apple.com/documentation/private-cloud-compute/verifiabletransparency">PCC attestation and transparency</a></li>
+<li><a href="https://security.apple.com/documentation/private-cloud-compute/appendix_appleintelligencereport">Apple Intelligence Report</a></li>
+</ul></details>
+<details id="app-integration-grok"><summary>Grok on X</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>O X pode partilhar atividade pública e conversas com IA com a xAI. Podes ajustar treino e personalização em separado.</dd>
+<dt>Onde aparece</dt><dd>X (Twitter)</dd>
+<dt>Quem pode aceder ao conteúdo?</dt><dd>O Grok recebe o que lhe envias. O X diz poder partilhar publicações públicas, interações, perguntas e respostas do Grok com a xAI. É diferente de uma conversa privada cifrada com outra pessoa.</dd>
+<dt>Processamento</dt><dd>O X oferece definições separadas para treino e personalização. Tornar as publicações privadas limita a exposição pública. Desativar o treino não impede o Grok de processar o pedido.</dd>
+<dt>Mais detalhes</dt><dd>Procura Grok e colaboradores externos nas definições de privacidade do X. Uma publicação pública e uma conversa com IA podem ter públicos muito diferentes; a IA não herda automaticamente a segurança da mensagem original.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://help.x.com/en/using-x/about-grok">About Grok on X</a></li>
+</ul></details>
+</section>
+<section id="cloud"><h2>Armazenamento na nuvem</h2>
+<details id="app-cloud-google-drive"><summary>Google Drive</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A Google gere a cifragem normal do Drive. A cifragem no dispositivo está disponível em contas Workspace elegíveis mediante configuração pelo administrador, não em contas pessoais normais.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://support.google.com/drive/answer/10519333?co=GENIE.Platform%3DDesktop&amp;hl=en">Google Drive · Security</a></li>
+</ul></details>
+<details id="app-cloud-icloud-drive"><summary>iCloud Drive</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Na proteção normal, a Apple detém as chaves. A Proteção de dados avançada acrescenta cifragem ponta a ponta ao iCloud Drive quando disponível. Atualmente, os utilizadores no Reino Unido que ainda não a tenham ativado não o podem fazer. As ligações de partilha pública estão excluídas.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://support.apple.com/en-us/102651">iCloud Drive · Security</a></li>
+<li><a href="https://support.apple.com/en-gb/122234">Apple: UK Advanced Data Protection availability</a></li>
+<li><a href="https://www.privacytools.io/encrypted-cloud-storage">PrivacyTools</a></li>
+</ul></details>
+<details id="app-cloud-mega"><summary>MEGA</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A MEGA cifra os ficheiros no dispositivo antes do envio. A decifragem ocorre no dispositivo com as tuas credenciais.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://help.mega.io/security/data-protection/zero-knowledge-encryption">MEGA · Security</a></li>
+<li><a href="https://www.privacytools.io/encrypted-cloud-storage">PrivacyTools</a></li>
+</ul></details>
+<details id="app-cloud-proton-drive"><summary>Proton Drive</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A Proton cifra o conteúdo e os nomes dos ficheiros de ponta a ponta. O modelo de segurança identifica também os metadados que continuam visíveis.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://proton.me/blog/protondrive-security">Proton Drive · Security</a></li>
+<li><a href="https://www.privacyguides.org/en/cloud/">Privacy Guides</a></li>
+<li><a href="https://www.privacytools.io/encrypted-cloud-storage">PrivacyTools</a></li>
+</ul></details>
+<details id="app-cloud-dropbox"><summary>Dropbox</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Os ficheiros normais do Dropbox são cifrados em trânsito e em repouso, mas não ponta a ponta. A cifragem ponta a ponta está disponível em pastas de equipa elegíveis.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://help.dropbox.com/security/physical-location-data-storage">Dropbox — Storage security</a></li>
+<li><a href="https://help.dropbox.com/security/encrypted-team-folders">Dropbox — Encrypted team folders</a></li>
+</ul></details>
+<details id="app-cloud-onedrive"><summary>OneDrive</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>O OneDrive documenta cifragem gerida pelo serviço. O Cofre Pessoal acrescenta verificações de identidade e bloqueio automático; não estabelece chaves detidas exclusivamente pelo utilizador.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://support.microsoft.com/en-au/onedrive/how-onedrive-safeguards-your-data-in-the-cloud">Microsoft — OneDrive security</a></li>
+<li><a href="https://support.microsoft.com/en-us/onedrive/protect-your-onedrive-files-in-personal-vault">Microsoft — Personal Vault</a></li>
+</ul></details>
+</section>
+<section id="call"><h2>Serviços de chamadas</h2>
+<details id="app-facetime"><summary>FaceTime</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>As chamadas de áudio e vídeo FaceTime são cifradas ponta a ponta. A Apple não pode descifrar seu conteúdo.</dd>
+<dt>Armazenamento e conservação</dt><dd>A Apple pode reter registos de uso limitados, como o tempo de uma tentativa de chamada por até 30 dias. Este é um serviço de chamada, portanto, não tem pontuação de mensagem de texto.</dd>
+<dt>Proteção da conta</dt><dd>Revise a autenticação de dois fatores da Conta Apple e os dispositivos confiáveis.</dd>
+<dt>Histórico de chamadas</dt><dd>O valor de 30 dias diz respeito a registos de serviço limitados, não gravações de chamadas.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://support.apple.com/en-us/guide/security/seca331c55cd/web">Apple FaceTime security</a></li>
+<li><a href="https://www.apple.com/legal/privacy/data/en/face-time/">FaceTime privacy</a></li>
+<li><a href="https://support.apple.com/en-us/102660">Apple two-factor authentication</a></li>
+</ul></details>
+</section>
+<section id="game"><h2>Conversas em jogos</h2>
+<details id="app-game-discord"><summary>Discord — Nota de texto C</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Chamadas com E2EE (DAVE/MLS auditado). Texto sem E2EE.</dd>
+<dt>Armazenamento e conservação</dt><dd>A política de privacidade do Discord abrange o conteúdo das mensagens e a atividade associada. As chamadas de voz e vídeo fora dos canais Stage têm cifragem ponta a ponta desde março de 2026; as mensagens de texto não.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://discord.com/blog/every-voice-and-video-call-on-discord-is-now-end-to-end-encrypted">Discord: every call now E2EE (2026)</a></li>
+<li><a href="https://discord.com/blog/meet-dave-e2ee-for-audio-video">Discord: DAVE protocol</a></li>
+<li><a href="https://discord.com/privacy">Discord: message content and data handling</a></li>
+</ul></details>
+<details id="app-game-playstation"><summary>PlayStation — Nota de texto D</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Sem cifragem ponta a ponta confirmada para texto</dd>
+<dt>Armazenamento e conservação</dt><dd>A Sony analisa imagens com IA e comparação de hashes. Os moderadores podem rever mensagens denunciadas e excertos de voz PS5 enviados. As fontes citadas não confirmam monitorização contínua de voz.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://www.playstation.com/en-gb/support/account/ps5-report-behaviour/">PlayStation reporting and voice clips</a></li>
+<li><a href="https://sonyinteractive.com/uploads/2025/02/SIE_Online_Safety_Report_2024.pdf">Sony: Online Safety Report 2024 (PDF)</a></li>
+</ul></details>
+<details id="app-game-roblox"><summary>Roblox — Nota de texto D</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Os filtros de conversa variam com a idade</dd>
+<dt>Armazenamento e conservação</dt><dd>Dois adultos verificados têm menos filtros por predefinição nas conversas individuais, mesmo sem estatuto de amigo de confiança. Algumas ligações e conteúdos que violam as regras continuam bloqueados. Noutras situações, a filtragem continua a ser a predefinição.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://en.help.roblox.com/hc/en-us/articles/47660909519764-Voice-chat-with-friends-and-unfiltered-texting">Roblox chat filters by age</a></li>
+<li><a href="https://www.roblox.com/info/privacy">Roblox: privacy policy</a></li>
+<li><a href="https://en.help.roblox.com/hc/en-us/articles/203313120">Roblox: chat safety &amp; filtering</a></li>
+</ul></details>
+<details id="app-game-steam"><summary>Steam — Nota de texto D</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Cifragem em trânsito até à Valve</dd>
+<dt>Armazenamento e conservação</dt><dd>A Valve diz que processa informações enviadas através do chat. Um desenvolvedor confirmou a cifragem entre o cliente e os servidores Steam. As fontes citadas não estabelecem nem cifragem ponta a ponta nem um período de retenção de conversas fixo.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://store.steampowered.com/privacy_agreement/">Valve privacy policy, section 3</a></li>
+<li><a href="https://steamcommunity.com/groups/SteamClientBeta/discussions/3/1760230157501663712">Valve dev on Steam chat encryption (2018)</a></li>
+</ul></details>
+<details id="app-game-twitch"><summary>Twitch — Nota de texto D</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>A API Whisper filtra mensagens</dd>
+<dt>Armazenamento e conservação</dt><dd>A API do Twitch pode silenciosamente soltar sussurros suspeitos de quebrar suas regras. Os utilizadors não podem excluir sussurres.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://help.twitch.tv/s/article/how-to-use-whispers">Twitch: how to use whispers</a></li>
+<li><a href="https://dev.twitch.tv/docs/api/reference/whispers">Twitch API: whispers may be silently dropped</a></li>
+</ul></details>
+<details id="app-game-xbox"><summary>Xbox — Nota de texto D</summary><dl>
+<dt>Quem pode ler o conteúdo?</dt><dd>Filtro de mensagens de pessoas fora da lista de amigos</dd>
+<dt>Armazenamento e conservação</dt><dd>O Xbox detecta e intercepta mensagens prejudiciais entre não-amigos. Os 17,2 bilhões de itens digitalizados de 17 de fevereiro a 31 de dezembro de 2024 cobrem conteúdo em jogos e plataformas, incluindo mensagens.</dd>
+</dl><h3>Fontes</h3><ul>
+<li><a href="https://news.xbox.com/en-us/2024/11/13/xbox-transparency-report-new-ai-solutions/">Xbox message filtering for non-friends</a></li>
+<li><a href="https://cms-assets.xboxservices.com/assets/e6/b2/e6b287c0-2c63-4fe8-8d98-e21423323c7a.pdf?n=Xbox%20Platform%20and%20Game%20Studios%20Transparency%20Report%202024.pdf">Xbox: 2024 transparency report (PDF)</a></li>
+<li><a href="https://support.xbox.com/en-US/help/family-online-safety/online-safety/safety-settings-for-messages">Xbox: message safety settings</a></li>
+</ul></details>
+</section>
+<section id="history"><div><div><div><h2>História</h2><p>Pessoas e momentos que mudaram a forma como protegemos a nossa vida digital.</p></div></div><div></div><section><h3>Pessoas que mudaram a privacidade digital</h3><div><article><div><span>MM</span><div><h3>Moxie Marlinspike</h3><small>Signal / década de 2010</small></div></div><p>Desenvolveu o Signal com a sua equipa, criou o Double Ratchet com Trevor Perrin e ajudou a levar o protocolo Signal ao WhatsApp. Em 2018, lançou a Signal Foundation com Brian Acton.</p><div><small>Porque foi importante</small><p>Tornou a cifragem forte prática para as comunicações do dia a dia.</p></div><a href="https://signal.org/blog/signal-foundation/">Signal Foundation ↗</a> · <a href="https://signal.org/docs/specifications/doubleratchet/">Double Ratchet specification ↗</a></article><article><div><span>ES</span><div><h3>Edward Snowden</h3><small>Revelações de vigilância / 2013</small></div></div><p>Partilhou documentos classificados com jornalistas que revelaram a extensa vigilância da NSA, incluindo a recolha de registos telefónicos.</p><div><small>Porque foi importante</small><p>Trouxe a vigilância em massa e a privacidade digital para o debate público.</p></div><a href="https://www.govinfo.gov/content/pkg/GOVPUB-PREX29-PURL-gpo45397/pdf/GOVPUB-PREX29-PURL-gpo45397.pdf">Privacy and Civil Liberties Oversight Board report ↗</a></article><article><div><span>PD</span><div><h3>Pavel Durov</h3><small>Telegram / 2013</small></div></div><p>Fundou o Telegram, uma plataforma de mensagens na nuvem amplamente utilizada, com conversas secretas opcionalmente cifradas ponta a ponta.</p><div><small>Porque foi importante</small><p>Mostra a tensão entre a sincronização conveniente em vários dispositivos e a confidencialidade ponta a ponta.</p></div><a href="https://telegram.org/faq/">Telegram FAQ ↗</a></article><article><div><span>PZ</span><div><h3>Phil Zimmermann</h3><small>PGP / 1991</small></div></div><p>Lançou o Pretty Good Privacy (PGP), permitindo aos utilizadores comuns cifrar correio eletrónico e ficheiros com criptografia de chave pública.</p><div><small>Porque foi importante</small><p>Ajudou a levar a cifragem forte para além dos governos e especialistas.</p></div><a href="https://www.philzimmermann.com/EN/essays/WhyIWrotePGP.html">Why I Wrote PGP ↗</a></article><article><div><span>DH</span><div><h3>Whitfield Diffie &amp; Martin Hellman</h3><small>Criptografia de chave pública / 1976</small></div></div><p>Publicaram trabalho pioneiro sobre criptografia de chave pública, juntamente com contributos relacionados de Ralph Merkle.</p><div><small>Porque foi importante</small><p>Tornaram possível comunicar em segurança sem partilhar primeiro uma chave secreta pessoalmente.</p></div><a href="https://cr.yp.to/bib/1976/diffie.pdf">Original paper ↗</a></article><article><div><span>ND</span><div><h3>Nikolai Durov</h3><small>MTProto / 2013</small></div></div><p>Desenvolveu o MTProto, o protocolo utilizado pelo Telegram.</p><div><small>Porque foi importante</small><p>Mostra por que razão o desenho da encriptação importa: as conversas normais do Telegram não têm encriptação ponta a ponta.</p></div><a href="https://telegram.org/faq/">Telegram FAQ ↗</a></article></div></section><section><h3>Marcos da cifragem</h3><div><article><time>1976</time><div><h3>Criptografia de chave pública</h3><p>Whitfield Diffie e Martin Hellman publicaram New Directions in Cryptography, introduzindo ideias influentes para trocar chaves num canal inseguro.</p><a href="https://cr.yp.to/bib/1976/diffie.pdf">Original paper ↗</a></div></article><article><time>1991</time><div><h3>PGP chega aos utilizadores comuns</h3><p>Phil Zimmermann lançou o PGP para cifrar mensagens e ficheiros pessoais.</p><a href="https://www.philzimmermann.com/EN/essays/WhyIWrotePGP.html">Original user guide essay ↗</a></div></article><article><time>1993</time><div><h3>Chip Clipper e as guerras da encriptação</h3><p>O governo dos EUA propôs encriptação com chaves de recuperação acessíveis ao governo, desencadeando um debate sobre o acesso integrado a comunicações privadas.</p><a href="https://www.brookings.edu/articles/a-brief-history-of-u-s-encryption-policy/">Encryption policy history ↗</a></div></article><article><time>2011</time><div><h3>Mensagens cifradas tornam-se comuns</h3><p>A Apple lançou o iMessage com cifragem ponta a ponta por predefinição nas conversas iMessage.</p><a href="https://security.apple.com/blog/imessage-pq3/">Apple security research ↗</a></div></article><article><time>2013</time><div><h3>Vigilância em massa revelada</h3><p>As revelações de Snowden suscitaram um debate internacional sobre a vigilância governamental das comunicações digitais.</p><a href="https://www.govinfo.gov/content/pkg/GOVPUB-PREX29-PURL-gpo45397/pdf/GOVPUB-PREX29-PURL-gpo45397.pdf">PCLOB report ↗</a></div></article><article><time>2013</time><div><h3>Lançamento do Telegram</h3><p>O Telegram introduziu mensagens na nuvem e conversas secretas opcionais, oferecendo um equilíbrio diferente entre conveniência e confidencialidade.</p><a href="https://telegram.org/faq/">Telegram history ↗</a></div></article><article><time>2016</time><div><h3>Apple contra o FBI</h3><p>A Apple contestou uma ordem judicial para criar software que contornasse as proteções do código do iPhone, levantando a questão de saber se o acesso excecional poderia enfraquecer a segurança de todos.</p><a href="https://www.apple.com/customer-letter/">Apple’s public letter ↗</a></div></article><article><time>2016</time><div><h3>WhatsApp ativa E2EE por predefinição</h3><p>A integração do protocolo Signal chegou por predefinição às conversas e chamadas do WhatsApp, alargando as comunicações cifradas ao público em geral.</p><a href="https://signal.org/blog/whatsapp-complete/">Signal announcement ↗</a></div></article><article><time>2018</time><div><h3>Signal Foundation</h3><p>Moxie Marlinspike e Brian Acton lançaram uma fundação sem fins lucrativos dedicada às comunicações privadas.</p><a href="https://signal.org/blog/signal-foundation/">Signal Foundation announcement ↗</a></div></article><article><time>2022</time><div><h3>Cópias de segurança na nuvem com encriptação ponta a ponta</h3><p>A Apple introduziu a Proteção avançada de dados opcional para iCloud, alargando a encriptação ponta a ponta às cópias de segurança, fotografias e outros dados.</p><a href="https://www.apple.com/newsroom/2022/12/apple-advances-user-security-with-powerful-new-data-protections/">Apple announcement ↗</a></div></article><article><time>2024</time><div><h3>Preparação para ataques quânticos</h3><p>A Apple anunciou o PQ3 para o iMessage, alargando a proteção contra futuros ataques de computação quântica.</p><a href="https://security.apple.com/blog/imessage-pq3/">Apple PQ3 ↗</a></div></article><article><time>2026</time><div><h3>IA privada e computação confidencial</h3><p>A Confer descreveu o processamento de pedidos de IA em ambientes isolados por hardware. Ao contrário das mensagens encriptadas, o cálculo de IA precisa de aceder ao pedido dentro desse ambiente protegido.</p><a href="https://confer.to/blog/2026/01/private-inference/">Confer: private inference ↗</a></div></article></div></section><section><h3>Alterações recentes de segurança</h3><p>O que mudou recentemente? Aqui ficam algumas atualizações, auditorias e incidentes relevantes, com as datas dos relatórios públicos.</p><div></div><div></div></section></div>
+</section>
+<section id="grading"><section>
+    <div><h2>Como atribuímos as notas</h2></div>
+    <p>As notas dizem respeito a quem pode aceder ao conteúdo e aos metadados, não à segurança geral da aplicação.</p><details><summary>Mensagens e chamadas</summary><div><p>S — Cifragem ponta a ponta por predefinição com proteção de protocolo especialmente forte e documentada, como proteção pós-quântica ou verificação formal.</p><p>A — Cifragem ponta a ponta forte por predefinição.</p><p>B — Cifragem ponta a ponta com limitações importantes (como alternativas sem cifragem ponta a ponta ou limitações do protocolo).</p><p>C — Cifragem ponta a ponta parcial ou opcional.</p><p>D — Cifragem ponta a ponta das mensagens não confirmada. Um D provisório significa que faltam provas.</p><p>F — Sem cifragem ponta a ponta e com proteção fraca ou antiga.</p><p>As notas dizem respeito ao conteúdo das mensagens; a proteção das chamadas é apresentada separadamente quando conhecida.</p></div></details><details><summary>Metadados</summary><div><p>Estas notas dizem respeito ao que o serviço consegue descobrir sobre ti, ao que conserva e ao que divulgou. Cifrar mensagens não esconde, por si só, com quem falas.</p><p>S — Concebido para dificultar a identificação das ligações entre participantes. A — Registos mínimos documentados. B — Vê alguns metadados, com conservação documentada limitada.</p><p>C — Pode associar comunicações a contas. D — Visibilidade extensa sobre contas/contactos ou conteúdo legível. F — Ambientes com proteção antiga e fraca ou recolha intrusiva.</p><p>Um prazo de conservação desconhecido não prova que a privacidade seja boa ou má.</p></div></details><details><summary>IA</summary><div><p>Offline: os pedidos ficam no teu dispositivo quando o modelo funciona offline.</p><p>Enclave verificado: os pedidos são legíveis dentro de hardware isolado, sujeito a verificação e confiança no hardware e software.</p><p>Tratamento pelo fornecedor: o serviço pode tratar pedidos legíveis; alguns fornecedores documentam conservação limitada. O treino, armazenamento e ferramentas ligadas são questões distintas.</p></div></details><details><summary>E-mail e nuvem</summary><div><p>E-mail: os grupos distinguem a cifragem ponta a ponta dentro do serviço do correio legível pelo fornecedor por predefinição. O correio enviado para outros fornecedores pode ter proteção diferente; os endereços e outros metadados podem continuar visíveis.</p><p>Nuvem: os grupos distinguem a cifragem ponta a ponta por predefinição, a cifragem ponta a ponta opcional e as chaves geridas pelo fornecedor nas contas pessoais. A cifragem exclusiva de contas empresariais é indicada separadamente.</p></div></details><details><summary>Fontes e limitações</summary><div><p>As definições por predefinição são a referência. As fontes, auditorias e exceções documentadas estão em cada perfil. Dentro de uma nota, a ordem é aproximada; empates não representam diferenças de segurança relevantes.</p><p>Nenhuma nota garante segurança. Um dispositivo comprometido, uma cópia de segurança desprotegida ou definições inadequadas podem comprometer uma cifragem forte. Escolhe a proteção em função da tua situação.</p></div></details><p>Encontraste algo desatualizado? <a href="https://x.com/rogueletter">Diz-me no X.</a></p></section></section>
+</main></body></html>
