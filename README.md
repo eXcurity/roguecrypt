@@ -25,7 +25,7 @@ The site is still in beta and privacy policies change all the time. [Open an iss
 
 Open `index.html` in your browser. There's no framework, no dependencies to install and no build step. For Vercel, import this repository as a static site and serve the root directory.
 
-### License
+### Licence
 
 - Code: [MIT](LICENSE).
 - Original educational content: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit roguecrypt (rogueletter) and indicate changes.
