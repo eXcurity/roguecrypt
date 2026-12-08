@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="https://roguecrypt.vercel.app"><img src="assets/readme-banner.svg" alt="roguecrypt — Who holds the keys? Digital privacy for everyday life." width="900"></a>
+  <a href="https://roguecrypt.org"><img src="assets/readme-banner.svg" alt="roguecrypt — Who holds the keys? Digital privacy for everyday life." width="900"></a>
 </p>
 
-**[Visit roguecrypt](https://roguecrypt.vercel.app)** · Text-only: [English](https://roguecrypt.vercel.app/read.html) / [Português](https://roguecrypt.vercel.app/read-pt.html)
+**[Visit roguecrypt](https://roguecrypt.org)** · Text-only: [English](https://roguecrypt.org/read.html) / [Português](https://roguecrypt.org/read-pt.html)
 
 Most people aren't going to change messaging apps just to have a conversation with their family. There are already plenty of websites telling you which apps to install. I wanted somewhere you could look up the ones you actually use and find out how private they are.
 
